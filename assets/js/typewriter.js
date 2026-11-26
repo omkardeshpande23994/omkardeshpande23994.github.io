@@ -1,70 +1,64 @@
 /* ============================================================
-   TYPEWRITER — Hero subtitle cycling animation
+   TYPEWRITER — now a SQL console.
+   Types the query, "runs" it, then returns the roles row by row.
+   The finished state is already in the HTML, so no-JS and
+   reduced-motion visitors see the full result straight away.
    ============================================================ */
 
 (function () {
   'use strict';
 
-  const roles = [
-    'IAM Data Analyst',
-    'Analytics Consultant',
-    'Data Storyteller',
-    'BI Engineer',
-    'ML Enthusiast',
-  ];
+  const code = document.getElementById('sql-query');
+  const result = document.getElementById('sql-result');
+  const foot = document.getElementById('sql-foot');
+  if (!code || !result || !foot) return;
 
-  const el = document.getElementById('typewriter');
-  if (!el) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  // Respect reduced motion
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    el.textContent = roles[0];
-    return;
-  }
+  const highlighted = code.innerHTML;
+  const plain = code.textContent;
+  const rows = Array.from(result.querySelectorAll('.console__row'));
+  const query = code.parentElement;
 
-  let roleIndex = 0;
-  let charIndex = 0;
-  let isDeleting = false;
-  let isPaused = false;
+  // Start state: empty query, hidden rows
+  code.textContent = '';
+  query.classList.add('console__caret');
+  rows.forEach(r => { r.style.visibility = 'hidden'; });
+  result.style.visibility = 'hidden';
+  foot.textContent = '';
 
-  function tick() {
-    if (isPaused) return;
+  let i = 0;
+  const startDelay = 900;   // let the hero entrance land first
 
-    const current = roles[roleIndex];
-
-    if (!isDeleting) {
-      charIndex++;
-      el.textContent = current.slice(0, charIndex);
-
-      if (charIndex === current.length) {
-        isDeleting = true;
-        isPaused = true;
-        setTimeout(() => {
-          isPaused = false;
-          tick();
-        }, 2200);
-        return;
-      }
+  function typeQuery() {
+    i++;
+    code.textContent = plain.slice(0, i);
+    if (i < plain.length) {
+      // Slightly uneven rhythm reads as a person typing
+      setTimeout(typeQuery, 34 + Math.random() * 40);
     } else {
-      charIndex--;
-      el.textContent = current.slice(0, charIndex);
-
-      if (charIndex === 0) {
-        isDeleting = false;
-        roleIndex = (roleIndex + 1) % roles.length;
-        isPaused = true;
-        setTimeout(() => {
-          isPaused = false;
-          tick();
-        }, 350);
-        return;
-      }
+      code.innerHTML = highlighted;           // syntax colours once complete
+      query.classList.remove('console__caret');
+      foot.textContent = 'Running…';
+      setTimeout(showRows, 520);
     }
-
-    const speed = isDeleting ? 38 : 75;
-    setTimeout(tick, speed);
   }
 
-  // Small initial delay so page loads before animation starts
-  setTimeout(tick, 600);
+  function showRows() {
+    result.style.visibility = '';
+    let n = 0;
+    const t0 = performance.now();
+    (function next() {
+      if (n < rows.length) {
+        rows[n].style.visibility = '';
+        n++;
+        setTimeout(next, 110);
+      } else {
+        const ms = Math.max(1, Math.round(performance.now() - t0)) / 1000;
+        foot.textContent = rows.length + ' rows returned in ' + ms.toFixed(2) + 's';
+      }
+    })();
+  }
+
+  setTimeout(typeQuery, startDelay);
 })();

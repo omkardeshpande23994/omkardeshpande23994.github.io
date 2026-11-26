@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0d0d0d" />
+  <script>document.documentElement.classList.add('js');</script>
 
   <!-- Primary SEO -->
   <meta name="description" content="Omkar Deshpande - Senior Analytics Consultant with 10+ years building Tableau, Power BI, and SQL dashboards for Alliander, Wells Fargo, American Express, and Bristol Myers Squibb. Based in Amsterdam." />
@@ -27,15 +29,12 @@
   <meta name="twitter:image" content="https://omkardeshpande23994.github.io/images/preview-image.png" />
 
   <title>Omkar Deshpande - Senior Analytics Consultant | Amsterdam</title>
-  <link rel="icon" href="images/favicon.png" type="image/png" />
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
 
-  <!-- Fonts -->
+  <!-- Fonts: the same two families as before -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:ital,wght@0,300;0,400;0,500;1,300&display=swap" />
-
-  <!-- Font Awesome 6 -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@300;400;500;600&display=swap" />
 
   <!-- Styles -->
   <link rel="stylesheet" href="assets/css/reset.css" />
@@ -73,17 +72,37 @@
     ]
   }
   </script>
-
 </head>
 
 <body itemscope itemtype="https://schema.org/WebPage">
 
+  <!-- Icon sprite (replaces Font Awesome) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.250-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></symbol>
+    <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></symbol>
+    <symbol id="i-board" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M8 7v7"/><path d="M12 7v4"/><path d="M16 7v9"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.710-9h1.79a4.5 4.5 0 1 1 0 9Z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-model" viewBox="0 0 24 24"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></symbol>
+    <symbol id="i-pie" viewBox="0 0 24 24"><path d="M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z"/><path d="M21.21 15.890A10 10 0 1 1 8 2.83"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></symbol>
+  </svg>
+
   <!-- Grain texture overlay -->
   <div class="grain" aria-hidden="true"></div>
 
-  <!-- Custom cursor -->
+  <!-- Custom cursor: chart crosshair + x/y readout -->
   <div id="cursor" aria-hidden="true"></div>
   <div id="cursor-follower" aria-hidden="true"></div>
+  <div id="cursor-readout" aria-hidden="true"></div>
 
   <!-- ================================================================
        NAVIGATION
@@ -96,15 +115,15 @@
     <ul class="nav__links" role="list">
       <li><a href="#about"        class="nav__link">About</a></li>
       <li><a href="#experience"   class="nav__link">Experience</a></li>
+      <li><a href="#impact"       class="nav__link">Impact</a></li>
       <li><a href="#skills"       class="nav__link">Skills</a></li>
       <li><a href="#education"    class="nav__link">Education</a></li>
-    <!--  <li><a href="#projects"     class="nav__link">Projects</a></li> -->
       <li><a href="#achievements" class="nav__link">Achievements</a></li>
       <li><a href="#writing"      class="nav__link">Writing</a></li>
       <li><a href="#contact"      class="nav__link nav__link--cta">Contact</a></li>
     </ul>
 
-    <button class="nav__hamburger" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+    <button class="nav__hamburger" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-drawer">
       <span></span>
       <span></span>
       <span></span>
@@ -115,9 +134,10 @@
   <div class="nav__drawer" id="nav-drawer" aria-label="Mobile navigation">
     <a href="#about"        class="nav__link">About</a>
     <a href="#experience"   class="nav__link">Experience</a>
+    <a href="#impact"       class="nav__link">Impact</a>
     <a href="#skills"       class="nav__link">Skills</a>
+    <a href="#process"      class="nav__link">Process</a>
     <a href="#education"    class="nav__link">Education</a>
-    <!-- <a href="#projects"     class="nav__link">Projects</a> -->
     <a href="#achievements" class="nav__link">Achievements</a>
     <a href="#writing"      class="nav__link">Writing</a>
     <a href="#contact"      class="nav__link nav__link--cta">Contact</a>
@@ -129,610 +149,875 @@
          HERO
          ================================================================ -->
     <section id="hero" class="section section--hero">
-      <div class="hero__bg-glow" aria-hidden="true"></div>
+      <div class="container hero__grid">
 
-      <div class="container hero__inner">
-        <p class="hero__eyebrow reveal">Based in Amsterdam Area, Netherlands &nbsp;&middot;&nbsp; Open to opportunities</p>
+        <div class="hero__text">
+          <p class="hero__eyebrow hero-in" style="--i:0">Based in Amsterdam Area, Netherlands &nbsp;&middot;&nbsp; Open to opportunities</p>
 
-        <h1 class="hero__name reveal reveal--delay-1">
-          Omkar<br>Deshpande
-        </h1>
-        
-        <div class="hero__subtitle reveal reveal--delay-2" aria-live="polite">
-          <span class="hero__subtitle-prefix">I'm a </span><span id="typewriter"></span>
+          <h1 class="hero__name hero-in" style="--i:1"><span>Omkar</span><span>Deshpande</span></h1>
+
+          <!-- The old typewriter, now a SQL console that "returns" the roles -->
+          <div class="console hero-in" style="--i:2" role="group" aria-label="Roles, shown as a SQL query result">
+            <div class="console__bar" aria-hidden="true">
+              <span>career.sql</span>
+              <span class="console__status">Connected</span>
+            </div>
+            <pre class="console__query"><span class="console__prompt">&gt; </span><code id="sql-query"><span class="kw">SELECT</span> role <span class="kw">FROM</span> omkar <span class="kw">ORDER BY</span> impact <span class="kw">DESC</span>;</code></pre>
+            <div class="console__table" id="sql-result">
+              <div class="console__th" aria-hidden="true"><span>#</span><span>role</span></div>
+              <div class="console__row"><span class="console__idx">1</span><span>IAM Data Analyst</span></div>
+              <div class="console__row"><span class="console__idx">2</span><span>Analytics Consultant</span></div>
+              <div class="console__row"><span class="console__idx">3</span><span>Data Storyteller</span></div>
+              <div class="console__row"><span class="console__idx">4</span><span>BI Engineer</span></div>
+              <div class="console__row"><span class="console__idx">5</span><span>ML Enthusiast</span></div>
+            </div>
+            <p class="console__foot" id="sql-foot">5 rows returned</p>
+          </div>
+
+          <p class="hero__bio hero-in" style="--i:3">
+            Senior Analytics Consultant with 10+ years turning complex data into
+            confident leadership decisions - across finance, pharma, energy, and enterprise operations.
+          </p>
+
+          <div class="hero__actions hero-in" style="--i:4">
+            <a href="#experience" class="link-arrow">
+              <span class="link-arrow__text">View my work</span>
+              <span class="link-arrow__circle"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+            </a>
+            <a href="#contact" class="btn btn--ghost">Get in touch</a>
+          </div>
         </div>
 
-        <p class="hero__bio reveal reveal--delay-3">
-          Senior Analytics Consultant with 10+ years turning complex data into
-          confident leadership decisions - across finance, pharma, energy, and enterprise operations.
-        </p>
+        <!-- The crimson circle from the references, as data: ten years split by employer -->
+        <div class="hero__visual hero-in" style="--i:2">
+          <figure class="donut" id="donut">
+            <svg viewBox="0 0 400 400" role="img" aria-labelledby="donut-caption">
+              <circle class="donut__ring" cx="200" cy="200" r="160" stroke-width="58" />
+              <g id="donut-segs" transform="rotate(-90 200 200)"></g>
+            </svg>
+            <div class="donut__center" aria-hidden="true">
+              <span class="donut__value" id="donut-value">10+</span>
+              <span class="donut__label" id="donut-label">Years in data</span>
+            </div>
+            <figcaption id="donut-caption" class="sr-only">
+              Career split by employer, in years: Zensar Technologies 3, MSc in Cork 1, ZS Associates 1.3,
+              Data Axle 3.2, Wells Fargo 1, Alliander since October 2025.
+            </figcaption>
+          </figure>
 
-        <div class="hero__actions reveal reveal--delay-4">
-          <a href="#experience" class="btn btn--primary">View my work</a>
-          <a href="#contact"    class="btn btn--ghost">Get in touch</a>
+          <ul class="donut__legend" id="donut-legend" aria-hidden="true">
+            <li data-seg="alliander">Alliander<b data-years="alliander">1.1 yrs</b></li>
+            <li data-seg="wellsfargo">Wells Fargo<b>1.0 yrs</b></li>
+            <li data-seg="dataaxle">Data Axle<b>3.2 yrs</b></li>
+            <li data-seg="zs">ZS Associates<b>1.3 yrs</b></li>
+            <li data-seg="msc">MSc, Cork<b>1.0 yrs</b></li>
+            <li data-seg="zensar">Zensar<b>3.0 yrs</b></li>
+          </ul>
         </div>
 
-        <div class="hero__scroll-hint" aria-hidden="true">
-          <span class="hero__scroll-line"></span>
-        </div>
+      </div>
+
+      <div class="hero__scroll-hint" aria-hidden="true">
+        <span class="hero__scroll-line"></span>
       </div>
     </section>
 
     <!-- ================================================================
-         ABOUT
+         CLIENTS STRIP
+         ================================================================ -->
+    <section class="clients" aria-label="Organisations I have delivered analytics for">
+      <div class="container clients__inner">
+        <p class="clients__label">Analytics<br />delivered for</p>
+        <ul class="clients__list" role="list">
+          <li>Alliander</li>
+          <li>Wells Fargo</li>
+          <li>American Express</li>
+          <li>Bristol Myers Squibb</li>
+          <li>Aetna</li>
+          <li>Cisco</li>
+          <li>Toshiba</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         01 ABOUT
          ================================================================ -->
     <section id="about" class="section section--about">
-      <div class="container about__inner">
-
-        <div class="about__text">
-          <span class="section-label reveal">About</span>
-          <h2 class="section-title reveal reveal--delay-1">
-            Data is the bridge between<br>complexity and clarity
-          </h2>
-          <p class="reveal reveal--delay-2">
-            My journey began in Pune, India, and has taken me across global analytics engagements - 
-            serving clients including American Express, Bristol Myers Squibb, Cisco, and Wells Fargo - 
-            and now to the Netherlands, where I work at Alliander as the dedicated analytics expert for their Identity & Access Management domain.
-          </p>
-          <p class="reveal reveal--delay-3">
-            I specialize in Tableau, Power BI, SQL, and Python, with a sharp focus on
-            automation, stakeholder communication, and building dashboards that actually drive decisions.
-            I believe the best analytics work disappears into the workflow - leaders act on it
-            without thinking about the data layer underneath.
-          </p>
-          <a href="mailto:omkar.deshpande23994@gmail.com" class="about__cta reveal reveal--delay-4">
-            Reach out <i class="fas fa-arrow-right" aria-hidden="true"></i>
-          </a>
+      <div class="container section-grid">
+        <div class="rail" aria-hidden="true">
+          <span class="rail__num">01</span>
+          <span class="rail__label">About</span>
+          <span class="rail__line"></span>
+          <span class="rail__dot"></span>
         </div>
 
-        <div class="about__stats reveal reveal--delay-2">
-          <div class="stat-card">
-            <span class="stat-card__number" data-target="10" data-suffix="+">10+</span>
-            <span class="stat-card__label">Years experience</span>
+        <div class="about__inner">
+          <div class="about__text">
+            <h2 class="section-title section-title--display reveal">
+              Data is the bridge between complexity and <span class="accent">clarity</span>
+            </h2>
+            <p class="reveal reveal--delay-1">
+              My journey began in Pune, India, and has taken me across global analytics engagements -
+              serving clients including American Express, Bristol Myers Squibb, Cisco, and Wells Fargo -
+              and now to the Netherlands, where I work at Alliander as the dedicated analytics expert for their Identity &amp; Access Management domain.
+            </p>
+            <p class="reveal reveal--delay-2">
+              I specialize in Tableau, Power BI, SQL, and Python, with a sharp focus on
+              automation, stakeholder communication, and building dashboards that actually drive decisions.
+              I believe the best analytics work disappears into the workflow - leaders act on it
+              without thinking about the data layer underneath.
+            </p>
+            <a href="mailto:omkar.deshpande23994@gmail.com" class="about__cta reveal reveal--delay-3">
+              Reach out <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
           </div>
-          <div class="stat-card">
-            <span class="stat-card__number" data-target="5">5</span>
-            <span class="stat-card__label">Global firms</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-card__number" data-target="30" data-suffix="+">30+</span>
-            <span class="stat-card__label">Dashboards in prod</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-card__number" data-target="60" data-suffix="%">60%</span>
-            <span class="stat-card__label">Max effort reduction</span>
+
+          <!-- KPI tiles: each number drawn as a unit chart, one mark per unit -->
+          <div class="kpis" data-animate>
+            <div class="kpi reveal">
+              <span class="kpi__label">Years experience</span>
+              <span class="kpi__number" data-count="10" data-suffix="+">10+</span>
+              <span class="unit unit--years" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              <span class="kpi__foot">2016 to now</span>
+            </div>
+            <div class="kpi reveal reveal--delay-1">
+              <span class="kpi__label">Global firms</span>
+              <span class="kpi__number" data-count="5">5</span>
+              <span class="unit unit--firms" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+              <span class="kpi__foot">Zensar, ZS, Data Axle, Wells Fargo, Alliander</span>
+            </div>
+            <div class="kpi reveal reveal--delay-2">
+              <span class="kpi__label">Dashboards in prod</span>
+              <span class="kpi__number" data-count="30" data-suffix="+">30+</span>
+              <span class="unit unit--waffle" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              <span class="kpi__foot">One square per dashboard</span>
+            </div>
+            <div class="kpi reveal reveal--delay-3">
+              <span class="kpi__label">Max effort reduction</span>
+              <span class="kpi__number" data-count="60" data-suffix="%">60%</span>
+              <span class="meter" aria-hidden="true"><i style="--v:0.6"></i></span>
+              <span class="kpi__foot">Manual effort removed by automation</span>
+            </div>
           </div>
         </div>
-
       </div>
     </section>
 
     <!-- ================================================================
-         WORK EXPERIENCE
+         02 EXPERIENCE
          ================================================================ -->
     <section id="experience" class="section section--experience">
-      <div class="container">
-        <span class="section-label reveal">Experience</span>
-        <h2 class="section-title reveal reveal--delay-1">Where I've done the work</h2>
+      <div class="container section-grid">
+        <div class="rail" aria-hidden="true">
+          <span class="rail__num">02</span>
+          <span class="rail__label">Experience</span>
+          <span class="rail__line"></span>
+          <span class="rail__dot"></span>
+        </div>
 
-        <div class="timeline">
+        <div>
+          <h2 class="section-title section-title--display reveal">Where I&rsquo;ve done the <span class="accent">work</span></h2>
 
-          <!-- Alliander -->
-          <div class="timeline__item reveal">
-            <div class="timeline__marker" aria-hidden="true"></div>
-            <div class="timeline__content">
-              <div class="timeline__header">
-                <div>
-                  <h3 class="timeline__role">Analytics Consultant - IAM</h3>
-                  <p class="timeline__company">
-                    Alliander
-                    <span class="timeline__separator">&middot;</span>
-                    Arnhem, Netherlands &middot; Hybrid
-                  </p>
-                </div>
-                <time class="timeline__date" datetime="2025">Oct 2025 – Present</time>
-              </div>
-              <ul class="timeline__bullets">
-                <li>Joined as the dedicated analyst for a newly formed IAM team - leading the discovery phase by engaging with multiple IAM stakeholders to map pain points, define reporting requirements, and shape the team's analytics roadmap from scratch</li>
-                <li>Designing Power BI dashboards to provide visibility into user access patterns, system permissions, and compliance posture across the organization</li>
-                <li>Driving data modelling efforts to inventory, standardize, and structure identity-related datasets - laying the foundation for scalable, reliable downstream reporting</li>
-                <li>Translating ambiguous business needs from diverse stakeholders into concrete dashboard features and data solutions, bridging the gap between technical and non-technical teams</li>
+          <!-- Gantt chart of the career; each row links to its role card below -->
+          <figure class="panel gantt reveal" data-animate aria-labelledby="gantt-title">
+            <div class="panel__head">
+              <p class="panel__title" id="gantt-title">Career timeline, 2016 to now</p>
+              <ul class="legend" role="list">
+                <li><span class="swatch swatch--accent" aria-hidden="true"></span>Current role</li>
+                <li><span class="swatch" aria-hidden="true"></span>Past role</li>
+                <li><span class="swatch swatch--study" aria-hidden="true"></span>Study</li>
               </ul>
-              <div class="timeline__tags">
-                <span class="tag tag--accent">Power BI</span>
-                <span class="tag">IAM</span>
-                <span class="tag">Data Modelling</span>
-                <span class="tag">Stakeholder Management</span>
+            </div>
+
+            <div class="gantt__body">
+              <div class="gantt__grid" aria-hidden="true">
+                <span style="--x:0%"></span><span style="--x:18.18%"></span><span style="--x:36.36%"></span>
+                <span style="--x:54.55%"></span><span style="--x:72.73%"></span><span style="--x:90.91%"></span>
+              </div>
+              <ol class="gantt__rows" role="list">
+                <li><a class="gantt__row" href="#role-zensar" data-role="zensar">
+                  <span class="gantt__label"><span class="gantt__org">Zensar Technologies</span><span class="gantt__dates">2016 – 2019</span></span>
+                  <span class="gantt__track"><span class="gantt__bar" data-start="2016" data-end="2019" style="--s:0%; --e:27.27%; --n:0"></span></span>
+                </a></li>
+                <li><a class="gantt__row" href="#education" data-role="msc">
+                  <span class="gantt__label"><span class="gantt__org">MSc, Cork</span><span class="gantt__dates">2019 – 2020</span></span>
+                  <span class="gantt__track"><span class="gantt__bar gantt__bar--study" data-start="2019" data-end="2020" style="--s:27.27%; --e:36.36%; --n:1"></span></span>
+                </a></li>
+                <li><a class="gantt__row" href="#role-zs" data-role="zs">
+                  <span class="gantt__label"><span class="gantt__org">ZS Associates</span><span class="gantt__dates">2020 – 2021</span></span>
+                  <span class="gantt__track"><span class="gantt__bar" data-start="2020" data-end="2021.33" style="--s:36.36%; --e:48.48%; --n:2"></span></span>
+                </a></li>
+                <li><a class="gantt__row" href="#role-dataaxle" data-role="dataaxle">
+                  <span class="gantt__label"><span class="gantt__org">Data Axle</span><span class="gantt__dates">May 2021 – Jun 2024</span></span>
+                  <span class="gantt__track"><span class="gantt__bar" data-start="2021.33" data-end="2024.5" style="--s:48.48%; --e:77.27%; --n:3"></span></span>
+                </a></li>
+                <li><a class="gantt__row" href="#role-wellsfargo" data-role="wellsfargo">
+                  <span class="gantt__label"><span class="gantt__org">Wells Fargo</span><span class="gantt__dates">Jul 2024 – Jun 2025</span></span>
+                  <span class="gantt__track"><span class="gantt__bar" data-start="2024.5" data-end="2025.5" style="--s:77.27%; --e:86.36%; --n:4"></span></span>
+                </a></li>
+                <li><a class="gantt__row" href="#role-alliander" data-role="alliander">
+                  <span class="gantt__label"><span class="gantt__org">Alliander</span><span class="gantt__dates">Oct 2025 – Present</span></span>
+                  <span class="gantt__track"><span class="gantt__bar gantt__bar--current" data-start="2025.75" data-end="now" style="--s:88.64%; --e:99.24%; --n:5"></span></span>
+                </a></li>
+              </ol>
+            </div>
+
+            <div class="gantt__axis" aria-hidden="true">
+              <span style="--x:0%">2016</span><span style="--x:18.18%">2018</span><span style="--x:36.36%">2020</span>
+              <span style="--x:54.55%">2022</span><span style="--x:72.73%">2024</span><span style="--x:90.91%">2026</span>
+            </div>
+          </figure>
+
+          <div class="timeline">
+
+            <!-- Alliander -->
+            <div class="timeline__item reveal" id="role-alliander" data-role="alliander">
+              <div class="timeline__marker" aria-hidden="true"></div>
+              <div class="timeline__content">
+                <div class="timeline__header">
+                  <div>
+                    <h3 class="timeline__role">Analytics Consultant - IAM</h3>
+                    <p class="timeline__company">
+                      Alliander
+                      <span class="timeline__separator">&middot;</span>
+                      Arnhem, Netherlands &middot; Hybrid
+                    </p>
+                  </div>
+                  <time class="timeline__date" datetime="2025-10">Oct 2025 – Present</time>
+                </div>
+                <ul class="timeline__bullets">
+                  <li>Joined as the dedicated analyst for a newly formed IAM team - leading the discovery phase by engaging with multiple IAM stakeholders to map pain points, define reporting requirements, and shape the team&rsquo;s analytics roadmap from scratch</li>
+                  <li>Designing Power BI dashboards to provide visibility into user access patterns, system permissions, and compliance posture across the organization</li>
+                  <li>Driving data modelling efforts to inventory, standardize, and structure identity-related datasets - laying the foundation for scalable, reliable downstream reporting</li>
+                  <li>Translating ambiguous business needs from diverse stakeholders into concrete dashboard features and data solutions, bridging the gap between technical and non-technical teams</li>
+                </ul>
+                <div class="timeline__tags">
+                  <span class="tag tag--accent">Power BI</span>
+                  <span class="tag">IAM</span>
+                  <span class="tag">Data Modelling</span>
+                  <span class="tag">Stakeholder Management</span>
+                </div>
               </div>
             </div>
-          </div>
 
-          <!-- Wells Fargo -->
-          <div class="timeline__item reveal reveal--delay-1">
-            <div class="timeline__marker" aria-hidden="true"></div>
-            <div class="timeline__content">
-              <div class="timeline__header">
-                <div>
-                  <h3 class="timeline__role">Senior Analytics Consultant</h3>
-                  <p class="timeline__company">
-                    Wells Fargo
-                    <span class="timeline__separator">&middot;</span>
-                    Hyderabad, India &middot; Remote
-                  </p>
+            <!-- Wells Fargo -->
+            <div class="timeline__item reveal" id="role-wellsfargo" data-role="wellsfargo">
+              <div class="timeline__marker" aria-hidden="true"></div>
+              <div class="timeline__content">
+                <div class="timeline__header">
+                  <div>
+                    <h3 class="timeline__role">Senior Analytics Consultant</h3>
+                    <p class="timeline__company">
+                      Wells Fargo
+                      <span class="timeline__separator">&middot;</span>
+                      Hyderabad, India &middot; Remote
+                    </p>
+                  </div>
+                  <time class="timeline__date" datetime="2024-07">Jul 2024 – Jun 2025</time>
                 </div>
-                <time class="timeline__date" datetime="2024">Jul 2024 – Jun 2025</time>
-              </div>
-              <ul class="timeline__bullets">
-                <li>Owned end-to-end reporting for the Loudspeaker domain - managed and delivered 10+ Tableau dashboards including the Weekly Pulse and Compliments dashboards, maintaining zero delivery misses</li>
-                <li>Revamped four legacy dashboards by restructuring Teradata SQL queries and redesigning the UI/UX, cutting dashboard load time by 40%</li>
-                <li>Scaled a JIRA Reporting Dashboard from proof-of-concept to production, tracking sprint velocity, ticket resolution time, and backlog aging for leadership</li>
-                <li>Built reusable Python scripts and Power BI templates to automate weekly BAU reporting, reducing manual effort by 60% and supporting audit-readiness across teams</li>
-              </ul>
-              <div class="timeline__tags">
-                <span class="tag tag--accent">Tableau</span>
-                <span class="tag">Power BI</span>
-                <span class="tag">Python</span>
-                <span class="tag">Teradata SQL</span>
-                <span class="tag">JIRA</span>
-                <span class="tag">Excel VBA</span>
-                <span class="tag">DAX</span>
+                <ul class="timeline__bullets">
+                  <li>Owned end-to-end reporting for the Loudspeaker domain - managed and delivered 10+ Tableau dashboards including the Weekly Pulse and Compliments dashboards, maintaining zero delivery misses</li>
+                  <li>Revamped four legacy dashboards by restructuring Teradata SQL queries and redesigning the UI/UX, cutting dashboard load time by 40%</li>
+                  <li>Scaled a JIRA Reporting Dashboard from proof-of-concept to production, tracking sprint velocity, ticket resolution time, and backlog aging for leadership</li>
+                  <li>Built reusable Python scripts and Power BI templates to automate weekly BAU reporting, reducing manual effort by 60% and supporting audit-readiness across teams</li>
+                </ul>
+                <div class="timeline__tags">
+                  <span class="tag tag--accent">Tableau</span>
+                  <span class="tag">Power BI</span>
+                  <span class="tag">Python</span>
+                  <span class="tag">Teradata SQL</span>
+                  <span class="tag">JIRA</span>
+                  <span class="tag">Excel VBA</span>
+                  <span class="tag">DAX</span>
+                </div>
               </div>
             </div>
-          </div>
 
-          <!-- Data Axle -->
-          <div class="timeline__item reveal reveal--delay-2">
-            <div class="timeline__marker" aria-hidden="true"></div>
-            <div class="timeline__content">
-              <div class="timeline__header">
-                <div>
-                  <h3 class="timeline__role">Senior Business Systems Analyst</h3>
-                  <p class="timeline__company">
-                    Data Axle
-                    <span class="timeline__separator">&middot;</span>
-                    Clients: American Express, Aetna, Cox, MDI
-                  </p>
+            <!-- Data Axle -->
+            <div class="timeline__item reveal" id="role-dataaxle" data-role="dataaxle">
+              <div class="timeline__marker" aria-hidden="true"></div>
+              <div class="timeline__content">
+                <div class="timeline__header">
+                  <div>
+                    <h3 class="timeline__role">Senior Business Systems Analyst</h3>
+                    <p class="timeline__company">
+                      Data Axle
+                      <span class="timeline__separator">&middot;</span>
+                      Clients: American Express, Aetna, Cox, MDI
+                    </p>
+                  </div>
+                  <time class="timeline__date" datetime="2021-05">May 2021 – Jun 2024</time>
                 </div>
-                <time class="timeline__date" datetime="2021">May 2021 - Jun 2024</time>
-              </div>
-              <ul class="timeline__bullets">
-                <li>Built and maintained production-ready Tableau and Excel dashboards for American Express, Aetna, and MDI - including five MDI dashboards designed end-to-end with custom KPIs, filters, and visual schemes</li>
-                <li>Automated QC workflows using Python scripts, Excel macros, and Power Query - reducing QC time by 50% and manual audit effort by 30% across Canadian and international operations</li>
-                <li>Managed Salesforce API pipeline monitoring and root cause analysis, ensuring smooth data ingestion and minimizing reporting downtime</li>
-                <li>Led Agile delivery via JIRA and Confluence, authored reusable FRD templates, and received internal and client recognition for delivery quality</li>
-              </ul>
-              <div class="timeline__tags">
-                <span class="tag tag--accent">Tableau</span>
-                <span class="tag">Python</span>
-                <span class="tag">Salesforce API</span>
-                <span class="tag">Oracle SQL</span>
-                <span class="tag">Power Query</span>
-                <span class="tag">Excel Macros</span>
-                <span class="tag">Confluence</span>
+                <ul class="timeline__bullets">
+                  <li>Built and maintained production-ready Tableau and Excel dashboards for American Express, Aetna, and MDI - including five MDI dashboards designed end-to-end with custom KPIs, filters, and visual schemes</li>
+                  <li>Automated QC workflows using Python scripts, Excel macros, and Power Query - reducing QC time by 50% and manual audit effort by 30% across Canadian and international operations</li>
+                  <li>Managed Salesforce API pipeline monitoring and root cause analysis, ensuring smooth data ingestion and minimizing reporting downtime</li>
+                  <li>Led Agile delivery via JIRA and Confluence, authored reusable FRD templates, and received internal and client recognition for delivery quality</li>
+                </ul>
+                <div class="timeline__tags">
+                  <span class="tag tag--accent">Tableau</span>
+                  <span class="tag">Python</span>
+                  <span class="tag">Salesforce API</span>
+                  <span class="tag">Oracle SQL</span>
+                  <span class="tag">Power Query</span>
+                  <span class="tag">Excel Macros</span>
+                  <span class="tag">Confluence</span>
+                </div>
               </div>
             </div>
-          </div>
 
-          <!-- ZS Associates -->
-          <div class="timeline__item reveal reveal--delay-3">
-            <div class="timeline__marker" aria-hidden="true"></div>
-            <div class="timeline__content">
-              <div class="timeline__header">
-                <div>
-                  <h3 class="timeline__role">Business Technology Analyst</h3>
-                  <p class="timeline__company">
-                    ZS Associates
-                    <span class="timeline__separator">&middot;</span>
-                    Client: Bristol Myers Squibb - Eliquis
-                  </p>
+            <!-- ZS Associates -->
+            <div class="timeline__item reveal" id="role-zs" data-role="zs">
+              <div class="timeline__marker" aria-hidden="true"></div>
+              <div class="timeline__content">
+                <div class="timeline__header">
+                  <div>
+                    <h3 class="timeline__role">Business Technology Analyst</h3>
+                    <p class="timeline__company">
+                      ZS Associates
+                      <span class="timeline__separator">&middot;</span>
+                      Client: Bristol Myers Squibb - Eliquis
+                    </p>
+                  </div>
+                  <time class="timeline__date" datetime="2020">2020 – 2021</time>
                 </div>
-                <time class="timeline__date" datetime="2020">2020 – 2021</time>
-              </div>
-              <ul class="timeline__bullets">
-                <li>Developed a business-critical Tableau dashboard for the Eliquis brand, enabling visibility into $10M+ in marketing spend and global sales performance across the US, Canada, and Europe</li>
-                <li>Ran monthly QA audits on raw data pipelines, ensuring accurate and timely reporting and a 40% reduction in compliance-related errors</li>
-                <li>Delivered weekly analytical reports and strategic recommendations tailored for senior leadership</li>
-              </ul>
-              <div class="timeline__tags">
-                <span class="tag tag--accent">Tableau</span>
-                <span class="tag">SQL</span>
-                <span class="tag">Excel</span>
-                <span class="tag">Healthcare Analytics</span>
-                <span class="tag">QA Automation</span>
+                <ul class="timeline__bullets">
+                  <li>Developed a business-critical Tableau dashboard for the Eliquis brand, enabling visibility into $10M+ in marketing spend and global sales performance across the US, Canada, and Europe</li>
+                  <li>Ran monthly QA audits on raw data pipelines, ensuring accurate and timely reporting and a 40% reduction in compliance-related errors</li>
+                  <li>Delivered weekly analytical reports and strategic recommendations tailored for senior leadership</li>
+                </ul>
+                <div class="timeline__tags">
+                  <span class="tag tag--accent">Tableau</span>
+                  <span class="tag">SQL</span>
+                  <span class="tag">Excel</span>
+                  <span class="tag">Healthcare Analytics</span>
+                  <span class="tag">QA Automation</span>
+                </div>
               </div>
             </div>
-          </div>
 
-          <!-- Zensar -->
-          <div class="timeline__item reveal reveal--delay-4">
-            <div class="timeline__marker" aria-hidden="true"></div>
-            <div class="timeline__content">
-              <div class="timeline__header">
-                <div>
-                  <h3 class="timeline__role">Data Analyst</h3>
-                  <p class="timeline__company">
-                    Zensar Technologies
-                    <span class="timeline__separator">&middot;</span>
-                    Clients: Cisco &amp; Toshiba
-                  </p>
+            <!-- Zensar -->
+            <div class="timeline__item reveal" id="role-zensar" data-role="zensar">
+              <div class="timeline__marker" aria-hidden="true"></div>
+              <div class="timeline__content">
+                <div class="timeline__header">
+                  <div>
+                    <h3 class="timeline__role">Data Analyst</h3>
+                    <p class="timeline__company">
+                      Zensar Technologies
+                      <span class="timeline__separator">&middot;</span>
+                      Clients: Cisco &amp; Toshiba
+                    </p>
+                  </div>
+                  <time class="timeline__date" datetime="2016">2016 – 2019</time>
                 </div>
-                <time class="timeline__date" datetime="2016">2016 – 2019</time>
-              </div>
-              <ul class="timeline__bullets">
-                <li>Worked as a dedicated analytics partner for Cisco's APJGC region, delivering tailored data solutions with 95%+ client satisfaction ratings</li>
-                <li>Designed and automated routine reporting processes using SQL, Tableau, and QlikView, reducing manual data handling time by 60%</li>
-                <li>Managed 20+ change requests involving Oracle and SQL-based systems - reduced average turnaround time significantly through improved request documentation and data modeling</li>
-              </ul>
-              <div class="timeline__tags">
-                <span class="tag tag--accent">Tableau</span>
-                <span class="tag">QlikView</span>
-                <span class="tag">SQL</span>
-                <span class="tag">Oracle</span>
-                <span class="tag">Excel</span>
+                <ul class="timeline__bullets">
+                  <li>Worked as a dedicated analytics partner for Cisco&rsquo;s APJGC region, delivering tailored data solutions with 95%+ client satisfaction ratings</li>
+                  <li>Designed and automated routine reporting processes using SQL, Tableau, and QlikView, reducing manual data handling time by 60%</li>
+                  <li>Managed 20+ change requests involving Oracle and SQL-based systems - reduced average turnaround time significantly through improved request documentation and data modeling</li>
+                </ul>
+                <div class="timeline__tags">
+                  <span class="tag tag--accent">Tableau</span>
+                  <span class="tag">QlikView</span>
+                  <span class="tag">SQL</span>
+                  <span class="tag">Oracle</span>
+                  <span class="tag">Excel</span>
+                </div>
               </div>
             </div>
-          </div>
 
+          </div>
         </div>
       </div>
     </section>
 
     <!-- ================================================================
-         SKILLS
+         03 IMPACT
+         ================================================================ -->
+    <section id="impact" class="section section--impact">
+      <div class="container section-grid">
+        <div class="rail" aria-hidden="true">
+          <span class="rail__num">03</span>
+          <span class="rail__label">Impact</span>
+          <span class="rail__line"></span>
+          <span class="rail__dot"></span>
+        </div>
+
+        <div>
+          <h2 class="section-title section-title--display reveal">The numbers behind the <span class="accent">work</span></h2>
+          <p class="section-intro reveal reveal--delay-1">Every figure comes from a role above. Each card indexes the old process at 100 and shows where it landed.</p>
+
+          <ul class="impact" role="list" data-animate>
+            <li class="impact__card reveal">
+              <span class="impact__delta">−40%</span>
+              <span class="impact__what">Dashboard load time</span>
+              <span class="impact__bars" aria-hidden="true">
+                <span>Before</span><span class="bar bar--before"><i></i></span><b>100</b>
+                <span>After</span><span class="bar bar--after"><i style="--v:0.6"></i></span><b>60</b>
+              </span>
+              <span class="impact__source">Wells Fargo, four legacy dashboards rebuilt on Teradata SQL</span>
+            </li>
+            <li class="impact__card reveal reveal--delay-1">
+              <span class="impact__delta">−60%</span>
+              <span class="impact__what">Manual reporting effort</span>
+              <span class="impact__bars" aria-hidden="true">
+                <span>Before</span><span class="bar bar--before"><i></i></span><b>100</b>
+                <span>After</span><span class="bar bar--after"><i style="--v:0.4"></i></span><b>40</b>
+              </span>
+              <span class="impact__source">Wells Fargo, Python scripts and Power BI templates</span>
+            </li>
+            <li class="impact__card reveal reveal--delay-2">
+              <span class="impact__delta">−50%</span>
+              <span class="impact__what">QC time</span>
+              <span class="impact__bars" aria-hidden="true">
+                <span>Before</span><span class="bar bar--before"><i></i></span><b>100</b>
+                <span>After</span><span class="bar bar--after"><i style="--v:0.5"></i></span><b>50</b>
+              </span>
+              <span class="impact__source">Data Axle, automated QC with Python, macros and Power Query</span>
+            </li>
+            <li class="impact__card reveal">
+              <span class="impact__delta">−30%</span>
+              <span class="impact__what">Manual audit effort</span>
+              <span class="impact__bars" aria-hidden="true">
+                <span>Before</span><span class="bar bar--before"><i></i></span><b>100</b>
+                <span>After</span><span class="bar bar--after"><i style="--v:0.7"></i></span><b>70</b>
+              </span>
+              <span class="impact__source">Data Axle, Canadian and international operations</span>
+            </li>
+            <li class="impact__card reveal reveal--delay-1">
+              <span class="impact__delta">−40%</span>
+              <span class="impact__what">Compliance-related errors</span>
+              <span class="impact__bars" aria-hidden="true">
+                <span>Before</span><span class="bar bar--before"><i></i></span><b>100</b>
+                <span>After</span><span class="bar bar--after"><i style="--v:0.6"></i></span><b>60</b>
+              </span>
+              <span class="impact__source">ZS Associates, monthly QA audits on raw data pipelines</span>
+            </li>
+            <li class="impact__card reveal reveal--delay-2">
+              <span class="impact__delta">−60%</span>
+              <span class="impact__what">Manual data handling</span>
+              <span class="impact__bars" aria-hidden="true">
+                <span>Before</span><span class="bar bar--before"><i></i></span><b>100</b>
+                <span>After</span><span class="bar bar--after"><i style="--v:0.4"></i></span><b>40</b>
+              </span>
+              <span class="impact__source">Zensar, automated reporting with SQL, Tableau and QlikView</span>
+            </li>
+          </ul>
+
+          <!-- Stat strip with the rotating badge -->
+          <div class="stats reveal">
+            <div class="stat">
+              <span class="stat__number">$<span data-count="10">10</span>M<sup>+</sup></span>
+              <span class="stat__label">Marketing spend made visible<br />Bristol Myers Squibb</span>
+            </div>
+            <div class="stat">
+              <span class="stat__number"><span data-count="10">10</span><sup>+</sup></span>
+              <span class="stat__label">Tableau dashboards, zero misses<br />Wells Fargo</span>
+            </div>
+            <div class="stat">
+              <span class="stat__number"><span data-count="95">95</span>%<sup>+</sup></span>
+              <span class="stat__label">Client satisfaction<br />Cisco APJGC</span>
+            </div>
+            <div class="stat">
+              <span class="stat__number"><span data-count="20">20</span><sup>+</sup></span>
+              <span class="stat__label">Change requests delivered<br />Zensar</span>
+            </div>
+            <div class="badge" aria-hidden="true">
+              <svg viewBox="0 0 132 132">
+                <defs><path id="badge-circle" d="M66,66 m-52,0 a52,52 0 1,1 104,0 a52,52 0 1,1 -104,0" /></defs>
+                <g class="badge__ring">
+                  <text class="badge__text"><textPath href="#badge-circle">DATA · DASHBOARDS · DECISIONS ·</textPath></text>
+                </g>
+              </svg>
+              <span class="badge__core"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         04 SKILLS
          ================================================================ -->
     <section id="skills" class="section section--skills">
-      <div class="container">
-        <span class="section-label reveal">Skills</span>
-        <h2 class="section-title reveal reveal--delay-1">Tools of the trade</h2>
+      <div class="container section-grid">
+        <div class="rail" aria-hidden="true">
+          <span class="rail__num">04</span>
+          <span class="rail__label">Skills</span>
+          <span class="rail__line"></span>
+          <span class="rail__dot"></span>
+        </div>
 
-        <div class="skills-bento">
+        <div>
+          <h2 class="section-title section-title--display reveal">Tools of the <span class="accent">trade</span></h2>
 
-          <div class="bento-card bento-card--large reveal">
-            <span class="bento-card__icon"><i class="fas fa-chart-bar" aria-hidden="true"></i></span>
-            <h3>Data Visualization &amp; Dashboarding</h3>
-            <p>Designing dashboards that actually get used - from executive overviews to granular operational metrics.</p>
-            <div class="bento-card__tags">
-              <span class="tag tag--accent">Tableau Server</span>
-              <span class="tag tag--accent">Tableau Desktop</span>
-              <span class="tag">Power BI</span>
-              <span class="tag">DAX</span>
-              <span class="tag">AWS Quicksight</span>
-              <span class="tag">Excel PivotCharts</span>
-              <span class="tag">QlikView</span>
+          <!-- Heatmap: tools against employers, built from the tags on each role -->
+          <div class="panel reveal" data-animate>
+            <div class="panel__head">
+              <p class="panel__title" id="heatmap-title">Where I&rsquo;ve used what</p>
+              <p class="panel__note">Built from the tools listed on each role</p>
+            </div>
+            <div class="heatmap-wrap">
+              <table class="heatmap" aria-labelledby="heatmap-title">
+                <thead>
+                  <tr>
+                    <th scope="col">Tool</th>
+                    <th scope="col">Zensar</th>
+                    <th scope="col">ZS</th>
+                    <th scope="col">Data Axle</th>
+                    <th scope="col">Wells Fargo</th>
+                    <th scope="col">Alliander</th>
+                    <th scope="col"><span class="sr-only">Number of roles</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">Tableau</th><td class="on"><span class="sr-only">Used</span></td><td class="on"><span class="sr-only">Used</span></td><td class="on"><span class="sr-only">Used</span></td><td class="on"><span class="sr-only">Used</span></td><td></td><td class="total">4</td></tr>
+                  <tr><th scope="row">SQL (Oracle, Teradata)</th><td class="on"><span class="sr-only">Used</span></td><td class="on"><span class="sr-only">Used</span></td><td class="on"><span class="sr-only">Used</span></td><td class="on"><span class="sr-only">Used</span></td><td></td><td class="total">4</td></tr>
+                  <tr><th scope="row">Excel, VBA, Power Query</th><td class="on"><span class="sr-only">Used</span></td><td class="on"><span class="sr-only">Used</span></td><td class="on"><span class="sr-only">Used</span></td><td class="on"><span class="sr-only">Used</span></td><td></td><td class="total">4</td></tr>
+                  <tr><th scope="row">Power BI</th><td></td><td></td><td></td><td class="on"><span class="sr-only">Used</span></td><td class="on"><span class="sr-only">Used</span></td><td class="total">2</td></tr>
+                  <tr><th scope="row">Python</th><td></td><td></td><td class="on"><span class="sr-only">Used</span></td><td class="on"><span class="sr-only">Used</span></td><td></td><td class="total">2</td></tr>
+                  <tr><th scope="row">JIRA, Confluence</th><td></td><td></td><td class="on"><span class="sr-only">Used</span></td><td class="on"><span class="sr-only">Used</span></td><td></td><td class="total">2</td></tr>
+                  <tr><th scope="row">DAX</th><td></td><td></td><td></td><td class="on"><span class="sr-only">Used</span></td><td></td><td class="total">1</td></tr>
+                  <tr><th scope="row">QlikView</th><td class="on"><span class="sr-only">Used</span></td><td></td><td></td><td></td><td></td><td class="total">1</td></tr>
+                  <tr><th scope="row">Salesforce API</th><td></td><td></td><td class="on"><span class="sr-only">Used</span></td><td></td><td></td><td class="total">1</td></tr>
+                  <tr><th scope="row">QA automation</th><td></td><td class="on"><span class="sr-only">Used</span></td><td></td><td></td><td></td><td class="total">1</td></tr>
+                  <tr><th scope="row">Data modelling</th><td></td><td></td><td></td><td></td><td class="on"><span class="sr-only">Used</span></td><td class="total">1</td></tr>
+                </tbody>
+              </table>
             </div>
           </div>
 
-          <div class="bento-card bento-card--medium reveal reveal--delay-1">
-            <span class="bento-card__icon"><i class="fas fa-database" aria-hidden="true"></i></span>
-            <h3>SQL &amp; Data Engineering</h3>
-            <p>Complex query optimization, ETL pipelines, and audit-ready data handling.</p>
-            <div class="bento-card__tags">
-              <span class="tag tag--accent">Teradata</span>
-              <span class="tag">Oracle SQL</span>
-              <span class="tag">BigQuery</span>
-              <span class="tag">SQL Developer</span>
-              <span class="tag">ETL Pipelines</span>
-              <span class="tag">Tableau Prep</span>
-            </div>
-          </div>
-
-          <div class="bento-card bento-card--medium reveal reveal--delay-2">
-            <span class="bento-card__icon"><i class="fab fa-python" aria-hidden="true"></i></span>
-            <h3>Automation &amp; Scripting</h3>
-            <p>Python and VBA scripts that eliminate repetitive manual work and enforce consistency.</p>
-            <div class="bento-card__tags">
-              <span class="tag tag--accent">Python</span>
-              <span class="tag">Pandas / NumPy</span>
-              <span class="tag">Excel VBA</span>
-              <span class="tag">Power Query</span>
-              <span class="tag">Macros</span>
-            </div>
-          </div>
-
-          <div class="bento-card bento-card--small reveal reveal--delay-3">
-            <span class="bento-card__icon"><i class="fas fa-diagram-project" aria-hidden="true"></i></span>
-            <h3>Project &amp; Agile</h3>
-            <p>Agile delivery, sprint planning, and cross-functional collaboration across complex multi-stakeholder projects.</p>
-            <div class="bento-card__tags">
-              <span class="tag">JIRA</span>
-              <span class="tag">Confluence</span>
-              <span class="tag">Scrum</span>
-              <span class="tag">Kanban</span>
-              <span class="tag">Git</span>
-            </div>
-          </div>
-
-          <div class="bento-card bento-card--small reveal reveal--delay-4">
-            <span class="bento-card__icon"><i class="fas fa-cloud" aria-hidden="true"></i></span>
-            <h3>Cloud &amp; APIs</h3>
-            <p>Cloud data storage, pipeline orchestration, and API monitoring to keep ingestion flows healthy and traceable.</p>
-            <div class="bento-card__tags">
-              <span class="tag">AWS S3</span>
-              <span class="tag">AWS Glue</span>
-              <span class="tag">API Monitoring</span>
-              <span class="tag">Salesforce API</span>
-            </div>
-          </div>
-
+          <ol class="services" role="list" style="margin-top: var(--space-12)">
+            <li class="service reveal">
+              <svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg>
+              <h3>Data Visualization &amp; Dashboarding</h3>
+              <p>Designing dashboards that actually get used - from executive overviews to granular operational metrics.</p>
+              <div class="service__tags">
+                <span class="tag tag--accent">Tableau Server</span>
+                <span class="tag tag--accent">Tableau Desktop</span>
+                <span class="tag">Power BI</span>
+                <span class="tag">DAX</span>
+                <span class="tag">AWS Quicksight</span>
+                <span class="tag">Excel PivotCharts</span>
+                <span class="tag">QlikView</span>
+              </div>
+              <span class="service__num">01</span>
+            </li>
+            <li class="service reveal reveal--delay-1">
+              <svg class="icon" aria-hidden="true"><use href="#i-db"/></svg>
+              <h3>SQL &amp; Data Engineering</h3>
+              <p>Complex query optimization, ETL pipelines, and audit-ready data handling.</p>
+              <div class="service__tags">
+                <span class="tag tag--accent">Teradata</span>
+                <span class="tag">Oracle SQL</span>
+                <span class="tag">BigQuery</span>
+                <span class="tag">SQL Developer</span>
+                <span class="tag">ETL Pipelines</span>
+                <span class="tag">Tableau Prep</span>
+              </div>
+              <span class="service__num">02</span>
+            </li>
+            <li class="service reveal reveal--delay-2">
+              <svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>
+              <h3>Automation &amp; Scripting</h3>
+              <p>Python and VBA scripts that eliminate repetitive manual work and enforce consistency.</p>
+              <div class="service__tags">
+                <span class="tag tag--accent">Python</span>
+                <span class="tag">Pandas / NumPy</span>
+                <span class="tag">Excel VBA</span>
+                <span class="tag">Power Query</span>
+                <span class="tag">Macros</span>
+              </div>
+              <span class="service__num">03</span>
+            </li>
+            <li class="service reveal reveal--delay-3">
+              <svg class="icon" aria-hidden="true"><use href="#i-board"/></svg>
+              <h3>Project &amp; Agile</h3>
+              <p>Agile delivery, sprint planning, and cross-functional collaboration across complex multi-stakeholder projects.</p>
+              <div class="service__tags">
+                <span class="tag">JIRA</span>
+                <span class="tag">Confluence</span>
+                <span class="tag">Scrum</span>
+                <span class="tag">Kanban</span>
+                <span class="tag">Git</span>
+              </div>
+              <span class="service__num">04</span>
+            </li>
+            <li class="service reveal reveal--delay-4">
+              <svg class="icon" aria-hidden="true"><use href="#i-cloud"/></svg>
+              <h3>Cloud &amp; APIs</h3>
+              <p>Cloud data storage, pipeline orchestration, and API monitoring to keep ingestion flows healthy and traceable.</p>
+              <div class="service__tags">
+                <span class="tag">AWS S3</span>
+                <span class="tag">AWS Glue</span>
+                <span class="tag">API Monitoring</span>
+                <span class="tag">Salesforce API</span>
+              </div>
+              <span class="service__num">05</span>
+            </li>
+          </ol>
         </div>
       </div>
     </section>
 
     <!-- ================================================================
-         EDUCATION
+         05 PROCESS (new copy, drawn from the experience bullets)
+         ================================================================ -->
+    <section id="process" class="section section--process">
+      <div class="container section-grid">
+        <div class="rail" aria-hidden="true">
+          <span class="rail__num">05</span>
+          <span class="rail__label">Process</span>
+          <span class="rail__line"></span>
+          <span class="rail__dot"></span>
+        </div>
+
+        <div data-animate>
+          <h2 class="section-title section-title--display reveal">How I <span class="accent">work</span></h2>
+
+          <div class="pipeline">
+            <span class="pipeline__pipe" aria-hidden="true"></span>
+            <div class="step" style="--n:0">
+              <span class="step__icon"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></span>
+              <span class="step__num">01</span>
+              <h3>Discover</h3>
+              <p>Sit with stakeholders, map the pain points and agree what needs measuring.</p>
+            </div>
+            <div class="step" style="--n:1">
+              <span class="step__icon"><svg class="icon" aria-hidden="true"><use href="#i-model"/></svg></span>
+              <span class="step__num">02</span>
+              <h3>Model</h3>
+              <p>Inventory, standardize and structure the data so reporting has a reliable base.</p>
+            </div>
+            <div class="step" style="--n:2">
+              <span class="step__icon"><svg class="icon" aria-hidden="true"><use href="#i-pie"/></svg></span>
+              <span class="step__num">03</span>
+              <h3>Visualize</h3>
+              <p>Build Tableau and Power BI dashboards that leaders actually use.</p>
+            </div>
+            <div class="step" style="--n:3">
+              <span class="step__icon"><svg class="icon" aria-hidden="true"><use href="#i-zap"/></svg></span>
+              <span class="step__num">04</span>
+              <h3>Automate</h3>
+              <p>Script the repetitive work in Python, VBA and Power Query.</p>
+            </div>
+            <div class="step" style="--n:4">
+              <span class="step__icon"><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg></span>
+              <span class="step__num">05</span>
+              <h3>Hand over</h3>
+              <p>QA it, document it and support it, so it keeps getting used.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         06 EDUCATION
          ================================================================ -->
     <section id="education" class="section section--education">
-      <div class="container">
-        <span class="section-label reveal">Education</span>
-        <h2 class="section-title reveal reveal--delay-1">Academic foundations</h2>
+      <div class="container section-grid">
+        <div class="rail" aria-hidden="true">
+          <span class="rail__num">06</span>
+          <span class="rail__label">Education</span>
+          <span class="rail__line"></span>
+          <span class="rail__dot"></span>
+        </div>
 
-        <div class="timeline">
+        <div>
+          <h2 class="section-title section-title--display reveal">Academic <span class="accent">foundations</span></h2>
 
-          <div class="timeline__item reveal">
-            <div class="timeline__marker" aria-hidden="true"></div>
-            <div class="timeline__content">
-              <div class="timeline__header">
-                <div>
-                  <h3 class="timeline__role">MSc in Artificial Intelligence</h3>
-                  <p class="timeline__company">
-                    Munster Technological University
-                    <span class="timeline__separator">&middot;</span>
-                    Cork, Ireland
-                  </p>
-                </div>
-                <time class="timeline__date" datetime="2019">2019 – 2020</time>
-              </div>
-              <ul class="timeline__bullets">
-                <li>Awarded 30% EOLAS Scholarship for academic excellence</li>
-              </ul>
+          <div class="edu">
+            <article class="edu__card reveal">
+              <span class="edu__years">2019 – 2020</span>
+              <h3>MSc in Artificial Intelligence</h3>
+              <p class="edu__where">Munster Technological University &middot; Cork, Ireland</p>
+              <p class="edu__note">Awarded 30% EOLAS Scholarship for academic excellence</p>
               <div class="timeline__tags">
                 <span class="tag tag--accent">Machine Learning</span>
                 <span class="tag">Python</span>
                 <span class="tag">Deep Learning</span>
                 <span class="tag">NLP</span>
               </div>
-            </div>
-          </div>
-
-          <div class="timeline__item reveal reveal--delay-1">
-            <div class="timeline__marker" aria-hidden="true"></div>
-            <div class="timeline__content">
-              <div class="timeline__header">
-                <div>
-                  <h3 class="timeline__role">B.E. in Computer Engineering</h3>
-                  <p class="timeline__company">
-                    Savitribai Phule Pune University
-                    <span class="timeline__separator">&middot;</span>
-                    Pune, India
-                  </p>
-                </div>
-                <time class="timeline__date" datetime="2012">2012 – 2016</time>
-              </div>
-              <ul class="timeline__bullets">
-                <li>Published research paper <em>"Vehicular Classification and Analysis"</em> in IJCSIT</li>
-              </ul>
+            </article>
+            <article class="edu__card reveal reveal--delay-1">
+              <span class="edu__years">2012 – 2016</span>
+              <h3>B.E. in Computer Engineering</h3>
+              <p class="edu__where">Savitribai Phule Pune University &middot; Pune, India</p>
+              <p class="edu__note">Published research paper &ldquo;Vehicular Classification and Analysis&rdquo; in IJCSIT</p>
               <div class="timeline__tags">
                 <span class="tag">Computer Science</span>
                 <span class="tag">Data Structures</span>
                 <span class="tag">Databases</span>
               </div>
-            </div>
+            </article>
           </div>
-
         </div>
       </div>
     </section>
 
-    <!-- ================================================================
-         PROJECTS
-         ================================================================ -->
-    <!-- 
-         <section id="projects" class="section section--projects">
-      <div class="container">
-        <span class="section-label reveal">Projects</span>
-        <h2 class="section-title reveal reveal--delay-1">Selected work</h2>
-
-        <div class="projects-grid">
-
-          <a href="https://public.tableau.com/app/profile/omkar.deshpande1132/viz/VideoGameSalesAnalysis_17387682360770/VGA"
-             target="_blank" rel="noopener noreferrer"
-             class="project-card reveal">
-            <div class="project-card__header">
-              <span class="project-card__index" aria-hidden="true">01</span>
-              <i class="fas fa-arrow-up-right-from-square project-card__arrow" aria-hidden="true"></i>
-            </div>
-            <h3 class="project-card__title">Video Game Sales Analysis</h3>
-            <p class="project-card__desc">
-              Interactive Tableau dashboard exploring historical video game sales across decades -
-              genre popularity, regional performance, platform shifts, and major market milestones.
-            </p>
-            <div class="project-card__tags">
-              <span class="tag">Tableau</span>
-              <span class="tag">Data Visualization</span>
-              <span class="tag">Sales Analytics</span>
-            </div>
-          </a>
-
-          <a href="https://public.tableau.com/app/profile/omkar.deshpande1132/viz/Covid-19Analysis_17321214779240/Summary"
-             target="_blank" rel="noopener noreferrer"
-             class="project-card reveal reveal--delay-1">
-            <div class="project-card__header">
-              <span class="project-card__index" aria-hidden="true">02</span>
-              <i class="fas fa-arrow-up-right-from-square project-card__arrow" aria-hidden="true"></i>
-            </div>
-            <h3 class="project-card__title">COVID-19 Global Data Dashboard</h3>
-            <p class="project-card__desc">
-              Comprehensive Tableau dashboard tracking global COVID-19 data - case trends,
-              mortality rates, regional comparisons, and vaccination progress over time.
-            </p>
-            <div class="project-card__tags">
-              <span class="tag">Tableau</span>
-              <span class="tag">Public Health</span>
-              <span class="tag">Global Data</span>
-            </div>
-          </a>
-
-          <a href="https://github.com/omkardeshpande23994/Adult-Census-Income"
-             target="_blank" rel="noopener noreferrer"
-             class="project-card reveal reveal--delay-2">
-            <div class="project-card__header">
-              <span class="project-card__index" aria-hidden="true">03</span>
-              <i class="fas fa-arrow-up-right-from-square project-card__arrow" aria-hidden="true"></i>
-            </div>
-            <h3 class="project-card__title">Adult Census Income Prediction</h3>
-            <p class="project-card__desc">
-              Classification models predicting income above $50,000 using the UCI Adult Census dataset.
-              Includes data cleaning, feature engineering, and hyperparameter tuning across multiple algorithms.
-            </p>
-            <div class="project-card__tags">
-              <span class="tag">Python</span>
-              <span class="tag">Machine Learning</span>
-              <span class="tag">Classification</span>
-            </div>
-          </a>
-
-          <a href="https://github.com/omkardeshpande23994/Job_Pipeline_UI"
-             target="_blank" rel="noopener noreferrer"
-             class="project-card reveal reveal--delay-3">
-            <div class="project-card__header">
-              <span class="project-card__index" aria-hidden="true">04</span>
-              <i class="fas fa-arrow-up-right-from-square project-card__arrow" aria-hidden="true"></i>
-            </div>
-            <h3 class="project-card__title">Job Application Pipeline &amp; Tracker</h3>
-            <p class="project-card__desc">
-              End-to-end pipeline automating job search via Apify and JobSpy, with AI-powered
-              resume scoring, a styled Excel tracker, and a local web UI for managing applications.
-            </p>
-            <div class="project-card__tags">
-              <span class="tag">Python</span>
-              <span class="tag">AI / LLM</span>
-              <span class="tag">Automation</span>
-              <span class="tag">Web UI</span>
-            </div>
-          </a>
-
-        </div>
-      </div>
-    </section>
-  -->
+    <!-- Projects section stays switched off, as on main. Its content is kept in git history. -->
 
     <!-- ================================================================
-         ACHIEVEMENTS
+         07 ACHIEVEMENTS
          ================================================================ -->
     <section id="achievements" class="section section--achievements">
-      <div class="container">
-        <span class="section-label reveal">Achievements</span>
-        <h2 class="section-title reveal reveal--delay-1">Milestones that matter</h2>
-
-        <ol class="achievements-list" aria-label="Career achievements">
-
-          <li class="achievement-item reveal">
-            <span class="achievement-item__year">2025</span>
-            <div class="achievement-item__body">
-              <p>Joined Alliander as the dedicated analyst for a newly formed IAM team - leading the discovery phase and shaping the analytics roadmap from scratch.</p>
-            </div>
-          </li>
-
-          <li class="achievement-item reveal">
-            <span class="achievement-item__year">2024</span>
-            <div class="achievement-item__body">
-              <p>Launched production-grade JIRA Reporting Dashboard at Wells Fargo, delivering Agile sprint and team velocity metrics for leadership. Presented analytics at Wells Fargo Risk Expo 2024.</p>
-            </div>
-          </li>
-
-          <li class="achievement-item reveal">
-            <span class="achievement-item__year">2023</span>
-            <div class="achievement-item__body">
-              <p>Delivered high-impact operational dashboards at Data Axle for American Express, achieving a 50% reduction in QC hours.</p>
-            </div>
-          </li>
-
-          <li class="achievement-item reveal">
-            <span class="achievement-item__year">2021</span>
-            <div class="achievement-item__body">
-              <p>Received internal recognition at Data Axle for designing the first automated QC framework - Python scripts and Excel macros replacing a fully manual audit process across Canadian operations </p>
-            </div>
-          </li>
-
-          <li class="achievement-item reveal">
-            <span class="achievement-item__year">2019</span>
-            <div class="achievement-item__body">
-              <p>Awarded 30% EOLAS Scholarship from Munster Technological University for MSc in Artificial Intelligence - merit-based recognition for academic excellence.</p>
-            </div>
-          </li>
-
-          <li class="achievement-item reveal">
-            <span class="achievement-item__year">2018</span>
-            <div class="achievement-item__body">
-              <p>Awarded <em>Rising Star</em> at Zensar Technologies - recognition for exceptional client engagement and analytics delivery.</p>
-            </div>
-          </li>
-
-          <li class="achievement-item reveal">
-            <span class="achievement-item__year">2016</span>
-            <div class="achievement-item__body">
-              <p>Published research paper <em>"Vehicular Classification and Analysis"</em> in the International Journal of Computer Science &amp; Information Technologies (IJCSIT).</p>
-            </div>
-          </li>
-
-        </ol>
-      </div>
-    </section>
-
-    <!-- ================================================================
-         WRITING
-         ================================================================ -->
-    <section id="writing" class="section section--writing">
-      <div class="container">
-        <span class="section-label reveal">Writing</span>
-        <h2 class="section-title reveal reveal--delay-1">Thinking out loud</h2>
-
-        <div class="writing-feature reveal reveal--delay-2">
-          <div class="writing-feature__body">
-            <p>I write on LinkedIn about data analytics, AI in the enterprise, dashboard design, and the gap between data and decisions. Topics range from Tableau vs Power BI debates to reflections on where GenAI is taking analytical work.</p>
-            <p>Recent themes: vibe coding traps, AI agents reshaping work, what makes a dashboard actually get used, and lessons from 10+ years building analytics for global firms across finance, pharma, and energy.</p>
-          </div>
-          <a href="https://www.linkedin.com/in/omkardeshpande-23994/recent-activity/articles/"
-             target="_blank" rel="noopener noreferrer"
-             class="btn btn--primary writing-feature__cta">
-            Read on LinkedIn &nbsp;<i class="fab fa-linkedin-in" aria-hidden="true"></i>
-          </a>
+      <div class="container section-grid">
+        <div class="rail" aria-hidden="true">
+          <span class="rail__num">07</span>
+          <span class="rail__label">Achievements</span>
+          <span class="rail__line"></span>
+          <span class="rail__dot"></span>
         </div>
 
+        <div>
+          <h2 class="section-title section-title--display reveal">Milestones that <span class="accent">matter</span></h2>
+
+          <!-- Lollipop chart on a year axis; each point links to its line below -->
+          <div class="lollipop reveal" data-animate aria-hidden="true">
+            <span class="lollipop__axis"></span>
+            <a class="lollipop__point" href="#ach-2016" data-ach="2016" tabindex="-1" style="--x:3%; --h:70px; --n:0"><span class="lollipop__stem"></span><span class="lollipop__dot"></span><span class="lollipop__year">2016</span><span class="tip"><strong>2016</strong>Research paper published in IJCSIT</span></a>
+            <a class="lollipop__point" href="#ach-2018" data-ach="2018" tabindex="-1" style="--x:23.9%; --h:70px; --n:1"><span class="lollipop__stem"></span><span class="lollipop__dot"></span><span class="lollipop__year">2018</span><span class="tip"><strong>2018</strong>Rising Star award, Zensar</span></a>
+            <a class="lollipop__point" href="#ach-2019" data-ach="2019" tabindex="-1" style="--x:34.3%; --h:70px; --n:2"><span class="lollipop__stem"></span><span class="lollipop__dot"></span><span class="lollipop__year">2019</span><span class="tip"><strong>2019</strong>30% EOLAS Scholarship, MTU</span></a>
+            <a class="lollipop__point" href="#ach-2021" data-ach="2021" tabindex="-1" style="--x:55.2%; --h:70px; --n:3"><span class="lollipop__stem"></span><span class="lollipop__dot"></span><span class="lollipop__year">2021</span><span class="tip"><strong>2021</strong>First automated QC framework, Data Axle</span></a>
+            <a class="lollipop__point" href="#ach-2023" data-ach="2023" tabindex="-1" style="--x:76.1%; --h:70px; --n:4"><span class="lollipop__stem"></span><span class="lollipop__dot"></span><span class="lollipop__year">2023</span><span class="tip"><strong>2023</strong>50% fewer QC hours for American Express</span></a>
+            <a class="lollipop__point" href="#ach-2024" data-ach="2024" tabindex="-1" style="--x:86.6%; --h:70px; --n:5"><span class="lollipop__stem"></span><span class="lollipop__dot"></span><span class="lollipop__year">2024</span><span class="tip"><strong>2024</strong>JIRA dashboard and Risk Expo, Wells Fargo</span></a>
+            <a class="lollipop__point" href="#ach-2025" data-ach="2025" tabindex="-1" style="--x:97%; --h:70px; --n:6"><span class="lollipop__stem"></span><span class="lollipop__dot"></span><span class="lollipop__year">2025</span><span class="tip"><strong>2025</strong>Joined Alliander&rsquo;s new IAM team</span></a>
+          </div>
+
+          <ol class="achievements-list" aria-label="Career achievements">
+            <li class="achievement-item reveal" id="ach-2025" data-ach="2025">
+              <span class="achievement-item__year">2025</span>
+              <div class="achievement-item__body">
+                <p>Joined Alliander as the dedicated analyst for a newly formed IAM team - leading the discovery phase and shaping the analytics roadmap from scratch.</p>
+              </div>
+            </li>
+            <li class="achievement-item reveal" id="ach-2024" data-ach="2024">
+              <span class="achievement-item__year">2024</span>
+              <div class="achievement-item__body">
+                <p>Launched production-grade JIRA Reporting Dashboard at Wells Fargo, delivering Agile sprint and team velocity metrics for leadership. Presented analytics at Wells Fargo Risk Expo 2024.</p>
+              </div>
+            </li>
+            <li class="achievement-item reveal" id="ach-2023" data-ach="2023">
+              <span class="achievement-item__year">2023</span>
+              <div class="achievement-item__body">
+                <p>Delivered high-impact operational dashboards at Data Axle for American Express, achieving a 50% reduction in QC hours.</p>
+              </div>
+            </li>
+            <li class="achievement-item reveal" id="ach-2021" data-ach="2021">
+              <span class="achievement-item__year">2021</span>
+              <div class="achievement-item__body">
+                <p>Received internal recognition at Data Axle for designing the first automated QC framework - Python scripts and Excel macros replacing a fully manual audit process across Canadian operations.</p>
+              </div>
+            </li>
+            <li class="achievement-item reveal" id="ach-2019" data-ach="2019">
+              <span class="achievement-item__year">2019</span>
+              <div class="achievement-item__body">
+                <p>Awarded 30% EOLAS Scholarship from Munster Technological University for MSc in Artificial Intelligence - merit-based recognition for academic excellence.</p>
+              </div>
+            </li>
+            <li class="achievement-item reveal" id="ach-2018" data-ach="2018">
+              <span class="achievement-item__year">2018</span>
+              <div class="achievement-item__body">
+                <p>Awarded &ldquo;Rising Star&rdquo; at Zensar Technologies - recognition for exceptional client engagement and analytics delivery.</p>
+              </div>
+            </li>
+            <li class="achievement-item reveal" id="ach-2016" data-ach="2016">
+              <span class="achievement-item__year">2016</span>
+              <div class="achievement-item__body">
+                <p>Published research paper &ldquo;Vehicular Classification and Analysis&rdquo; in the International Journal of Computer Science &amp; Information Technologies (IJCSIT).</p>
+              </div>
+            </li>
+          </ol>
+        </div>
       </div>
     </section>
 
     <!-- ================================================================
-         CONTACT
+         08 WRITING
+         ================================================================ -->
+    <section id="writing" class="section section--writing">
+      <div class="container section-grid">
+        <div class="rail" aria-hidden="true">
+          <span class="rail__num">08</span>
+          <span class="rail__label">Writing</span>
+          <span class="rail__line"></span>
+          <span class="rail__dot"></span>
+        </div>
+
+        <div>
+          <h2 class="section-title section-title--display reveal">Thinking out <span class="accent">loud</span></h2>
+
+          <div class="writing-feature reveal reveal--delay-1">
+            <div class="writing-feature__body">
+              <p>I write on LinkedIn about data analytics, AI in the enterprise, dashboard design, and the gap between data and decisions. Topics range from Tableau vs Power BI debates to reflections on where GenAI is taking analytical work.</p>
+              <p>Recent themes: vibe coding traps, AI agents reshaping work, what makes a dashboard actually get used, and lessons from 10+ years building analytics for global firms across finance, pharma, and energy.</p>
+            </div>
+            <a href="https://www.linkedin.com/in/omkardeshpande-23994/recent-activity/articles/"
+               target="_blank" rel="noopener noreferrer"
+               class="btn btn--primary writing-feature__cta">
+              Read on LinkedIn <svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         09 CONTACT
          ================================================================ -->
     <section id="contact" class="section section--contact">
-      <div class="container contact__inner">
-        <span class="section-label reveal">Contact</span>
-        <h2 class="contact__headline reveal reveal--delay-1">
-          Let's turn your data into decisions
-        </h2>
-        <a href="mailto:omkar.deshpande23994@gmail.com" class="contact__email reveal reveal--delay-2" aria-label="Send email to Omkar Deshpande">
-          omkar.deshpande23994@gmail.com
-        </a>
-        <div class="contact__social reveal reveal--delay-3">
-          <a href="https://linkedin.com/in/omkardeshpande-23994"
-             target="_blank" rel="noopener noreferrer"
-             aria-label="LinkedIn profile">
-            <i class="fab fa-linkedin-in" aria-hidden="true"></i>
-          </a>
-          <a href="https://github.com/omkardeshpande23994"
-             target="_blank" rel="noopener noreferrer"
-             aria-label="GitHub profile">
-            <i class="fab fa-github" aria-hidden="true"></i>
-          </a>
-          <a href="mailto:omkar.deshpande23994@gmail.com" aria-label="Send an email">
-            <i class="fas fa-paper-plane" aria-hidden="true"></i>
-          </a>
+      <div class="container section-grid">
+        <div class="rail" aria-hidden="true">
+          <span class="rail__num">09</span>
+          <span class="rail__label">Contact</span>
+          <span class="rail__line"></span>
+          <span class="rail__dot"></span>
+        </div>
+
+        <div class="contact__block">
+          <h2 class="contact__headline reveal">
+            Let&rsquo;s turn your data into <span class="accent">decisions</span>
+          </h2>
+
+          <div class="contact__panel reveal reveal--delay-1">
+            <ul class="contact__rows" role="list">
+              <li>
+                <a href="mailto:omkar.deshpande23994@gmail.com" aria-label="Send email to Omkar Deshpande">
+                  <span class="icon-circle"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></span>
+                  <span class="contact__text">omkar.deshpande23994@gmail.com</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://linkedin.com/in/omkardeshpande-23994" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
+                  <span class="icon-circle"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg></span>
+                  <span class="contact__text">omkardeshpande-23994</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://github.com/omkardeshpande23994" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+                  <span class="icon-circle"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg></span>
+                  <span class="contact__text">omkardeshpande23994</span>
+                </a>
+              </li>
+              <li>
+                <span>
+                  <span class="icon-circle"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span>
+                  <span class="contact__text">Amsterdam Area, Netherlands</span>
+                </span>
+              </li>
+            </ul>
+          </div>
         </div>
       </div>
 
       <footer class="footer">
-        <p class="footer__copy">&copy; 2026 Omkar Deshpande &nbsp;&middot;&nbsp; Built with care, deployed on GitHub Pages</p>
+        <div class="container footer__inner">
+          <p class="footer__copy">&copy; 2026 Omkar Deshpande &nbsp;&middot;&nbsp; Built with care, deployed on GitHub Pages</p>
+          <p class="footer__refresh">Last refreshed: <span id="last-refreshed">Nov 2026</span></p>
+          <a href="#hero" class="footer__top">Back to top <span class="icon-circle"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></span></a>
+        </div>
       </footer>
     </section>
 
@@ -740,13 +1025,14 @@
 
   <!-- Scroll-to-top button -->
   <button id="scroll-top" aria-label="Scroll to top">
-    <i class="fas fa-chevron-up" aria-hidden="true"></i>
+    <svg class="icon" aria-hidden="true"><use href="#i-up"/></svg>
   </button>
 
   <!-- Scripts -->
   <script src="assets/js/cursor.js" defer></script>
   <script src="assets/js/typewriter.js" defer></script>
   <script src="assets/js/reveal.js" defer></script>
+  <script src="assets/js/charts.js" defer></script>
   <script src="assets/js/nav.js" defer></script>
 
 </body>

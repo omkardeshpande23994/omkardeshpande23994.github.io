@@ -1,70 +1,83 @@
 /* ============================================================
-   CURSOR — Custom dot cursor for pointer (non-touch) devices
+   CURSOR — a chart crosshair with a live x/y readout,
+   for pointer (non-touch) devices only.
    ============================================================ */
 
 (function () {
   'use strict';
 
-  // Only activate on fine pointer devices (mouse/trackpad, not touch)
   if (!window.matchMedia('(pointer: fine)').matches) return;
 
-  const dot = document.getElementById('cursor');
+  const cross = document.getElementById('cursor');
   const ring = document.getElementById('cursor-follower');
-  if (!dot || !ring) return;
+  const readout = document.getElementById('cursor-readout');
+  if (!cross || !ring) return;
 
-  // Show cursor elements
-  dot.style.display = 'block';
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  cross.style.display = 'block';
   ring.style.display = 'block';
+  if (readout) readout.style.display = 'block';
 
   let mouseX = window.innerWidth / 2;
   let mouseY = window.innerHeight / 2;
   let ringX = mouseX;
   let ringY = mouseY;
   let isHovering = false;
+  let frame = 0;
 
-  // Dot follows mouse exactly
   document.addEventListener('mousemove', (e) => {
     mouseX = e.clientX;
     mouseY = e.clientY;
-    dot.style.transform = `translate(${mouseX}px, ${mouseY}px)`;
-  });
+    cross.style.transform = `translate(${mouseX}px, ${mouseY}px)`;
+    if (readout) {
+      readout.style.transform = `translate(${mouseX + 16}px, ${mouseY + 14}px)`;
+    }
+    if (!frame) frame = requestAnimationFrame(animateRing);
+  }, { passive: true });
 
-  // Ring follows with lerp — increased for snappier feel
+  // Ring eases toward the pointer; stops when it has caught up
   function animateRing() {
-    const lerp = isHovering ? 0.38 : 0.28;
+    const lerp = reduce ? 1 : (isHovering ? 0.38 : 0.28);
     ringX += (mouseX - ringX) * lerp;
     ringY += (mouseY - ringY) * lerp;
     ring.style.transform = `translate(${ringX}px, ${ringY}px)`;
-    requestAnimationFrame(animateRing);
+    if (readout) {
+      // Page coordinates, like a chart's x/y readout
+      readout.textContent = 'x ' + Math.round(mouseX + window.scrollX) + '  y ' + Math.round(mouseY + window.scrollY);
+    }
+    if (Math.abs(mouseX - ringX) > 0.3 || Math.abs(mouseY - ringY) > 0.3) {
+      frame = requestAnimationFrame(animateRing);
+    } else {
+      frame = 0;
+    }
   }
 
-  animateRing();
-
-  // Expand ring on interactive elements
-  const interactiveSelectors = 'a, button, .project-card, .writing-card, .writing-feature, .bento-card, .stat-card, .btn, [role="button"]';
+  const interactive = 'a, button, .btn, [role="button"], .kpi, .impact__card, .donut__seg, .donut__legend li, .heatmap td, .step, .gantt__row, .lollipop__point';
 
   document.addEventListener('mouseover', (e) => {
-    if (e.target.closest(interactiveSelectors)) {
+    if (e.target.closest(interactive)) {
       isHovering = true;
       ring.classList.add('cursor-follower--hover');
     }
   });
 
   document.addEventListener('mouseout', (e) => {
-    if (e.target.closest(interactiveSelectors)) {
+    if (e.target.closest(interactive)) {
       isHovering = false;
       ring.classList.remove('cursor-follower--hover');
     }
   });
 
-  // Hide when cursor leaves window
   document.addEventListener('mouseleave', () => {
-    dot.style.opacity = '0';
+    cross.style.opacity = '0';
     ring.style.opacity = '0';
+    if (readout) readout.style.opacity = '0';
   });
 
   document.addEventListener('mouseenter', () => {
-    dot.style.opacity = '1';
+    cross.style.opacity = '1';
     ring.style.opacity = '1';
+    if (readout) readout.style.opacity = '1';
   });
 })();

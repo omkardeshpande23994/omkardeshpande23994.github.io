@@ -1,27 +1,135 @@
 /* ============================================================
-   ANIMATIONS — Scroll-reveal + keyframes
+   ANIMATIONS — Scroll-reveal, chart drawing, keyframes
+   Rule: content is always visible without JavaScript. Hidden start
+   states only apply under html.js, which the page sets inline, and
+   reduced-motion users get the final state with no movement.
    ============================================================ */
 
-/* ——— Scroll reveal utility ——— */
-.reveal {
+/* ——— Scroll reveal ——— */
+.js .reveal {
   opacity: 0;
-  transform: translateY(28px);
+  transform: translateY(20px);
   transition:
     opacity var(--transition-reveal),
     transform var(--transition-reveal);
   transition-delay: var(--reveal-delay, 0ms);
 }
 
-.reveal.is-visible {
+.js .reveal.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
 }
 
-.reveal--delay-1 { --reveal-delay: 80ms; }
-.reveal--delay-2 { --reveal-delay: 160ms; }
-.reveal--delay-3 { --reveal-delay: 240ms; }
-.reveal--delay-4 { --reveal-delay: 320ms; }
-.reveal--delay-5 { --reveal-delay: 400ms; }
+.reveal--delay-1 { --reveal-delay: 70ms; }
+.reveal--delay-2 { --reveal-delay: 140ms; }
+.reveal--delay-3 { --reveal-delay: 210ms; }
+.reveal--delay-4 { --reveal-delay: 280ms; }
+.reveal--delay-5 { --reveal-delay: 350ms; }
+
+/* ——— Hero entrance (once, on load) ——— */
+.js .hero-in {
+  animation: hero-rise 900ms var(--ease) both;
+  animation-delay: calc(var(--i, 0) * 90ms);
+}
+
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(24px); }
+}
+
+/* ——— Charts draw in when their block enters the viewport ——— */
+
+/* Gantt bars grow from their start date */
+.js .gantt__bar {
+  transform: scaleX(0);
+  transition:
+    transform var(--dur-draw) var(--ease) calc(var(--n, 0) * 90ms),
+    background-color var(--transition-fast);
+}
+.js .in-view .gantt__bar { transform: scaleX(1); }
+
+/* KPI unit marks pop in one by one */
+.js .unit i {
+  opacity: 0;
+  transform: scale(0.4);
+  transition: opacity 400ms var(--ease), transform 400ms var(--ease);
+  transition-delay: calc(var(--n, 0) * 22ms);
+}
+.js .in-view .unit i { opacity: 1; transform: none; }
+
+.js .meter i {
+  transform: scaleX(0);
+  transition: transform var(--dur-draw) var(--ease) 150ms;
+}
+.js .in-view .meter i { transform: scaleX(var(--v)); }
+
+/* Before/after: "before" fills, then "after" shrinks to its real value */
+.js .bar--before i {
+  transform: scaleX(0);
+  transition: transform 700ms var(--ease);
+}
+.js .in-view .bar--before i { transform: scaleX(1); }
+
+.js .bar--after i {
+  transform: scaleX(0);
+  transition: transform 1300ms var(--ease) 250ms;
+}
+.js .in-view .bar--after i {
+  transform: scaleX(var(--v));
+  animation: shrink-to 1500ms var(--ease) 250ms both;
+}
+
+@keyframes shrink-to {
+  0%   { transform: scaleX(0); }
+  45%  { transform: scaleX(1); }
+  100% { transform: scaleX(var(--v)); }
+}
+
+/* Heatmap cells light up row by row */
+.js .heatmap td.on {
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 450ms var(--ease), transform 450ms var(--ease), background-color var(--transition-fast);
+  transition-delay: calc(var(--n, 0) * 35ms), calc(var(--n, 0) * 35ms), 0ms;
+}
+.js .in-view .heatmap td.on { opacity: 1; transform: none; }
+
+/* Pipeline: the pipe fills, then a packet keeps flowing through it */
+.js .pipeline__pipe::before {
+  transform: scaleX(0);
+  transition: transform 1400ms var(--ease);
+}
+.js .in-view .pipeline__pipe::before { transform: scaleX(1); }
+.js .in-view .pipeline__pipe::after {
+  animation: packet 3.2s var(--ease) 1.4s infinite;
+}
+
+@keyframes packet {
+  0%   { transform: translateX(-60px); opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { transform: translateX(var(--pipe-w, 900px)); opacity: 0; }
+}
+
+.js .step {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 600ms var(--ease), transform 600ms var(--ease);
+  transition-delay: calc(var(--n, 0) * 120ms + 200ms);
+}
+.js .in-view .step { opacity: 1; transform: none; }
+
+/* Achievements: stems rise, dots land */
+.js .lollipop__stem {
+  transform: scaleY(0);
+  transition: transform 800ms var(--ease) calc(var(--n, 0) * 80ms), background-color var(--transition-fast);
+}
+.js .in-view .lollipop__stem { transform: scaleY(1); }
+
+.js .lollipop__dot {
+  opacity: 0;
+  transition: opacity 300ms var(--ease) calc(var(--n, 0) * 80ms + 500ms), background-color var(--transition-fast), transform var(--transition-base);
+}
+.js .in-view .lollipop__dot { opacity: 1; }
 
 /* ——— Grain texture overlay ——— */
 .grain {
@@ -66,22 +174,35 @@
   50%       { opacity: 0; }
 }
 
-/* ——— Stat count-up (handled by JS, but fade-in here) ——— */
-@keyframes fade-up-sm {
-  from { opacity: 0; transform: translateY(8px); }
-  to   { opacity: 1; transform: translateY(0); }
+/* ——— Rotating badge ——— */
+@keyframes spin {
+  to { transform: rotate(360deg); }
 }
 
-/* ——— Reduced motion: disable everything ——— */
+/* ——— Reduced motion: final states, no movement ——— */
 @media (prefers-reduced-motion: reduce) {
-  .reveal,
-  .reveal.is-visible {
-    opacity: 1;
-    transform: none;
-    transition: none;
+  .js .reveal,
+  .js .hero-in,
+  .js .gantt__bar,
+  .js .unit i,
+  .js .meter i,
+  .js .bar i,
+  .js .heatmap td.on,
+  .js .step,
+  .js .lollipop__stem,
+  .js .lollipop__dot {
+    opacity: 1 !important;
+    transition: none !important;
+    animation: none !important;
   }
-
-  .grain {
-    animation: none;
-  }
+  .js .reveal, .js .hero-in, .js .unit i, .js .heatmap td.on, .js .step { transform: none !important; }
+  .js .gantt__bar, .js .bar--before i { transform: none !important; }
+  .js .lollipop__stem { transform: none !important; }
+  .js .meter i, .js .bar--after i { transform: scaleX(var(--v)) !important; }
+  .js .pipeline__pipe::before { transform: none !important; transition: none !important; }
+  .js .pipeline__pipe::after,
+  .badge__ring,
+  .grain,
+  .hero__scroll-line,
+  .console__caret::after { animation: none !important; }
 }
