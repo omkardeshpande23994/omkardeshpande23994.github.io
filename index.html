@@ -151,10 +151,12 @@
     <section id="hero" class="section section--hero">
       <div class="container hero__grid">
 
-        <div class="hero__text">
+        <div class="hero__head">
           <p class="hero__eyebrow hero-in" style="--i:0">Based in Amsterdam Area, Netherlands &nbsp;&middot;&nbsp; Open to opportunities</p>
-
           <h1 class="hero__name hero-in" style="--i:1"><span>Omkar</span><span>Deshpande</span></h1>
+        </div>
+
+        <div class="hero__text">
 
           <!-- The old typewriter, now a SQL console that "returns" the roles -->
           <div class="console hero-in" style="--i:2" role="group" aria-label="Roles, shown as a SQL query result">
@@ -205,13 +207,14 @@
             </figcaption>
           </figure>
 
-          <ul class="donut__legend" id="donut-legend" aria-hidden="true">
-            <li data-seg="alliander">Alliander<b data-years="alliander">1.1 yrs</b></li>
-            <li data-seg="wellsfargo">Wells Fargo<b>1.0 yrs</b></li>
-            <li data-seg="dataaxle">Data Axle<b>3.2 yrs</b></li>
-            <li data-seg="zs">ZS Associates<b>1.3 yrs</b></li>
-            <li data-seg="msc">MSc, Cork<b>1.0 yrs</b></li>
-            <li data-seg="zensar">Zensar<b>3.0 yrs</b></li>
+          <p class="donut__hint" aria-hidden="true">Years by employer, clockwise from 2016. Hover to explore.</p>
+          <ul class="donut__legend" id="donut-legend" aria-label="Years by employer">
+            <li data-seg="zensar"><i class="swatch-dot swatch-dot--1"></i>Zensar<b>3.0 yrs</b></li>
+            <li data-seg="msc"><i class="swatch-dot swatch-dot--2"></i>MSc, Cork<b>1.0 yrs</b></li>
+            <li data-seg="zs"><i class="swatch-dot swatch-dot--3"></i>ZS Associates<b>1.3 yrs</b></li>
+            <li data-seg="dataaxle"><i class="swatch-dot swatch-dot--4"></i>Data Axle<b>3.2 yrs</b></li>
+            <li data-seg="wellsfargo"><i class="swatch-dot swatch-dot--5"></i>Wells Fargo<b>1.0 yrs</b></li>
+            <li data-seg="alliander"><i class="swatch-dot swatch-dot--6"></i>Alliander<b data-years="alliander">1.1 yrs</b></li>
           </ul>
         </div>
 
@@ -291,7 +294,7 @@
               <span class="kpi__label">Dashboards in prod</span>
               <span class="kpi__number" data-count="30" data-suffix="+">30+</span>
               <span class="unit unit--waffle" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-              <span class="kpi__foot">One square per dashboard</span>
+              <span class="kpi__foot">Built and shipped to production</span>
             </div>
             <div class="kpi reveal reveal--delay-3">
               <span class="kpi__label">Max effort reduction</span>
@@ -656,7 +659,7 @@
           <div class="panel reveal" data-animate>
             <div class="panel__head">
               <p class="panel__title" id="heatmap-title">Where I&rsquo;ve used what</p>
-              <p class="panel__note">Built from the tools listed on each role</p>
+              <p class="panel__note">Sorted by how many roles used each tool</p>
             </div>
             <div class="heatmap-wrap">
               <table class="heatmap" aria-labelledby="heatmap-title">
@@ -672,17 +675,17 @@
                   </tr>
                 </thead>
                 <tbody>
+                  <tr><th scope="row">SQL (Oracle, Teradata)</th><td class="on"><span class="sr-only">Used</span></td><td class="on"><span class="sr-only">Used</span></td><td class="on"><span class="sr-only">Used</span></td><td class="on"><span class="sr-only">Used</span></td><td class="on"><span class="sr-only">Used</span></td><td class="total">5</td></tr>
+                  <tr><th scope="row">JIRA, Confluence</th><td class="on"><span class="sr-only">Used</span></td><td class="on"><span class="sr-only">Used</span></td><td class="on"><span class="sr-only">Used</span></td><td class="on"><span class="sr-only">Used</span></td><td class="on"><span class="sr-only">Used</span></td><td class="total">5</td></tr>
                   <tr><th scope="row">Tableau</th><td class="on"><span class="sr-only">Used</span></td><td class="on"><span class="sr-only">Used</span></td><td class="on"><span class="sr-only">Used</span></td><td class="on"><span class="sr-only">Used</span></td><td></td><td class="total">4</td></tr>
-                  <tr><th scope="row">SQL (Oracle, Teradata)</th><td class="on"><span class="sr-only">Used</span></td><td class="on"><span class="sr-only">Used</span></td><td class="on"><span class="sr-only">Used</span></td><td class="on"><span class="sr-only">Used</span></td><td></td><td class="total">4</td></tr>
                   <tr><th scope="row">Excel, VBA, Power Query</th><td class="on"><span class="sr-only">Used</span></td><td class="on"><span class="sr-only">Used</span></td><td class="on"><span class="sr-only">Used</span></td><td class="on"><span class="sr-only">Used</span></td><td></td><td class="total">4</td></tr>
+                  <tr><th scope="row">Python</th><td></td><td></td><td class="on"><span class="sr-only">Used</span></td><td class="on"><span class="sr-only">Used</span></td><td class="on"><span class="sr-only">Used</span></td><td class="total">3</td></tr>
+                  <tr><th scope="row">Data modelling</th><td></td><td></td><td class="on"><span class="sr-only">Used</span></td><td class="on"><span class="sr-only">Used</span></td><td class="on"><span class="sr-only">Used</span></td><td class="total">3</td></tr>
                   <tr><th scope="row">Power BI</th><td></td><td></td><td></td><td class="on"><span class="sr-only">Used</span></td><td class="on"><span class="sr-only">Used</span></td><td class="total">2</td></tr>
-                  <tr><th scope="row">Python</th><td></td><td></td><td class="on"><span class="sr-only">Used</span></td><td class="on"><span class="sr-only">Used</span></td><td></td><td class="total">2</td></tr>
-                  <tr><th scope="row">JIRA, Confluence</th><td></td><td></td><td class="on"><span class="sr-only">Used</span></td><td class="on"><span class="sr-only">Used</span></td><td></td><td class="total">2</td></tr>
-                  <tr><th scope="row">DAX</th><td></td><td></td><td></td><td class="on"><span class="sr-only">Used</span></td><td></td><td class="total">1</td></tr>
+                  <tr><th scope="row">DAX</th><td></td><td></td><td></td><td class="on"><span class="sr-only">Used</span></td><td class="on"><span class="sr-only">Used</span></td><td class="total">2</td></tr>
+                  <tr><th scope="row">QA automation</th><td></td><td class="on"><span class="sr-only">Used</span></td><td class="on"><span class="sr-only">Used</span></td><td></td><td></td><td class="total">2</td></tr>
                   <tr><th scope="row">QlikView</th><td class="on"><span class="sr-only">Used</span></td><td></td><td></td><td></td><td></td><td class="total">1</td></tr>
                   <tr><th scope="row">Salesforce API</th><td></td><td></td><td class="on"><span class="sr-only">Used</span></td><td></td><td></td><td class="total">1</td></tr>
-                  <tr><th scope="row">QA automation</th><td></td><td class="on"><span class="sr-only">Used</span></td><td></td><td></td><td></td><td class="total">1</td></tr>
-                  <tr><th scope="row">Data modelling</th><td></td><td></td><td></td><td></td><td class="on"><span class="sr-only">Used</span></td><td class="total">1</td></tr>
                 </tbody>
               </table>
             </div>
@@ -982,30 +985,35 @@
           </h2>
 
           <div class="contact__panel reveal reveal--delay-1">
+            <span class="contact__ring" aria-hidden="true"></span>
+            <p class="contact__kicker">Get in touch</p>
             <ul class="contact__rows" role="list">
               <li>
-                <a href="mailto:omkar.deshpande23994@gmail.com" aria-label="Send email to Omkar Deshpande">
+                <a class="contact__row" href="mailto:omkar.deshpande23994@gmail.com" aria-label="Send email to Omkar Deshpande">
                   <span class="icon-circle"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></span>
-                  <span class="contact__text">omkar.deshpande23994@gmail.com</span>
+                  <span class="contact__meta"><span class="contact__label">Email</span><span class="contact__value">omkar.deshpande23994@<wbr>gmail.com</span></span>
+                  <svg class="icon contact__go" aria-hidden="true"><use href="#i-arrow"/></svg>
                 </a>
               </li>
               <li>
-                <a href="https://linkedin.com/in/omkardeshpande-23994" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
+                <a class="contact__row" href="https://linkedin.com/in/omkardeshpande-23994" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
                   <span class="icon-circle"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg></span>
-                  <span class="contact__text">omkardeshpande-23994</span>
+                  <span class="contact__meta"><span class="contact__label">LinkedIn</span><span class="contact__value">omkardeshpande-23994</span></span>
+                  <svg class="icon contact__go" aria-hidden="true"><use href="#i-arrow"/></svg>
                 </a>
               </li>
               <li>
-                <a href="https://github.com/omkardeshpande23994" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+                <a class="contact__row" href="https://github.com/omkardeshpande23994" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
                   <span class="icon-circle"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg></span>
-                  <span class="contact__text">omkardeshpande23994</span>
+                  <span class="contact__meta"><span class="contact__label">GitHub</span><span class="contact__value">omkardeshpande23994</span></span>
+                  <svg class="icon contact__go" aria-hidden="true"><use href="#i-arrow"/></svg>
                 </a>
               </li>
               <li>
-                <span>
+                <div class="contact__row">
                   <span class="icon-circle"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span>
-                  <span class="contact__text">Amsterdam Area, Netherlands</span>
-                </span>
+                  <span class="contact__meta"><span class="contact__label">Location</span><span class="contact__value">Amsterdam Area, Netherlands</span></span>
+                </div>
               </li>
             </ul>
           </div>

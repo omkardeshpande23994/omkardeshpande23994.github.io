@@ -18,6 +18,7 @@
   --color-accent:       #c0392b;
   --color-accent-hover: #d2463a;
   --color-on-accent:    #ffffff;
+  --color-on-accent-soft: rgba(255, 255, 255, 0.75);
   --color-accent-dim:   rgba(192, 57, 43, 0.08);
   --color-accent-glow:  rgba(192, 57, 43, 0.04);
   --color-accent-15:    rgba(192, 57, 43, 0.15);

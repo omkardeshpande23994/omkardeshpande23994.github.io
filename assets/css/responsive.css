@@ -109,7 +109,7 @@
   .panel { padding: var(--space-5) var(--space-4); }
 
   .hero__grid { padding-block: var(--space-12) var(--space-16); }
-  .hero__name { font-size: clamp(2.75rem, 14vw, 4rem); }
+  .hero__name { font-size: clamp(2.75rem, 15.4vw, 4.75rem); }
   .console { font-size: 12px; }
 
   .kpis { gap: var(--space-3); }
@@ -144,7 +144,8 @@
   .achievement-item { grid-template-columns: 3.75rem minmax(0, 1fr); gap: var(--space-4); }
 
   .contact__panel { padding: var(--space-12) var(--space-6) var(--space-6); border-radius: 80px var(--radius-xl) var(--radius-xl) var(--radius-xl); }
-  .contact__rows a, .contact__rows span { font-size: var(--fs-sm); }
+  .contact__value { font-size: var(--fs-sm); }
+  .contact__go { display: none; }
 
   .footer__inner { flex-direction: column; align-items: flex-start; }
 
@@ -153,6 +154,27 @@
 
 /* Donut legend: two roomy columns on phones */
 @media (max-width: 560px) {
-  .donut__legend { grid-template-columns: repeat(2, auto); gap: 0 var(--space-8); }
-  .donut__legend li { white-space: nowrap; }
+  .donut__legend {
+    grid-template-columns: repeat(2, auto);
+    gap: var(--space-1) var(--space-6);
+    font-size: var(--fs-xs);
+    letter-spacing: 0;
+    text-transform: none;
+  }
+}
+
+/* Heatmap on phones: the tool column stays pinned while the grid scrolls sideways */
+@media (max-width: 768px) {
+  .heatmap { min-width: 600px; }
+  .heatmap thead th:first-child { width: 34%; }
+  .heatmap thead th:first-child,
+  .heatmap tbody th {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: var(--color-bg-surface);
+    /* cover the 4px border-spacing so scrolled cells never peek through */
+    box-shadow: -4px 0 0 var(--color-bg-surface), 4px 0 0 var(--color-bg-surface),
+                0 -4px 0 var(--color-bg-surface), 0 4px 0 var(--color-bg-surface);
+  }
 }

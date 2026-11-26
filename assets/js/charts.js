@@ -47,9 +47,7 @@
       el.setAttribute('stroke-width', 58);
       el.setAttribute('class', 'donut__seg donut__seg--' + c.cls);
       el.style.strokeDashoffset = String(-offset);
-      if (c.study) {
-        el.style.strokeDasharray = '4 4';
-      } else if (reduce) {
+      if (reduce) {
         el.style.strokeDasharray = draw + ' ' + C;
       } else {
         el.style.strokeDasharray = '0 ' + C;
@@ -58,24 +56,11 @@
           el.style.strokeDasharray = draw + ' ' + C;
         }));
       }
-      // Clip the dashed study slice to its own arc
-      if (c.study) {
-        el.style.strokeDasharray = dashed(draw, C);
-      }
       el.dataset.key = c.key;
       segsG.appendChild(el);
       segs[c.key] = el;
       offset += len;
     });
-
-    // A dashed pattern that only covers `len`, then leaves the rest of the ring empty
-    function dashed(len, circ) {
-      const parts = [];
-      let used = 0;
-      while (used + 8 <= len) { parts.push(4, 4); used += 8; }
-      parts.push(0, circ);
-      return parts.join(' ');
-    }
 
     const yearsText = c => yrs(c).toFixed(1);
 
@@ -90,7 +75,7 @@
       Object.values(segs).forEach(s => s.classList.toggle('is-focus', s.dataset.key === key));
       if (legend) legend.querySelectorAll('li').forEach(li => li.classList.toggle('is-focus', li.dataset.seg === key));
       valueEl.textContent = yearsText(c);
-      labelEl.textContent = (c.study ? 'Years of study, ' : 'Years at ') + c.name;
+      labelEl.textContent = c.study ? 'Year of study, Cork' : 'Years at ' + c.name;
     }
 
     function blur() {
@@ -107,8 +92,11 @@
     });
     if (legend) {
       legend.querySelectorAll('li').forEach(li => {
+        li.tabIndex = 0;
         li.addEventListener('mouseenter', () => focus(li.dataset.seg));
         li.addEventListener('mouseleave', blur);
+        li.addEventListener('focus', () => focus(li.dataset.seg));
+        li.addEventListener('blur', blur);
       });
     }
   }
