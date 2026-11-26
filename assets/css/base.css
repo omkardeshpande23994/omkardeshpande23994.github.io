@@ -347,3 +347,6 @@ html {
 
 /* Stop anything off-canvas (tooltips, the grain layer) from widening the page on phones */
 html { overflow-x: clip; }
+
+/* Elements hidden with the hidden attribute stay hidden even when a class sets display (CV link) */
+[hidden] { display: none !important; }

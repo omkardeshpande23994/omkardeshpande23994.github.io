@@ -8,16 +8,19 @@
 
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const d = new Date();
-  const now = d.getFullYear() + d.getMonth() / 12;
+  // End of the current month, so month ranges count inclusively (Oct 2025 – Nov 2026 = 14 months)
+  const now = d.getFullYear() + (d.getMonth() + 1) / 12;
 
   /* ---------- Career data (from the experience and education dates) ---------- */
+  // Decimal years: a start month m is year + (m - 1) / 12, an end month m is year + m / 12.
   const career = [
-    { key: 'zensar',     name: 'Zensar',        start: 2016,    end: 2019,   cls: 1 },
-    { key: 'msc',        name: 'MSc, Cork',     start: 2019,    end: 2020,   cls: 2, study: true },
-    { key: 'zs',         name: 'ZS Associates', start: 2020,    end: 2021.33, cls: 3 },
-    { key: 'dataaxle',   name: 'Data Axle',     start: 2021.33, end: 2024.5, cls: 4 },
-    { key: 'wellsfargo', name: 'Wells Fargo',   start: 2024.5,  end: 2025.5, cls: 5 },
-    { key: 'alliander',  name: 'Alliander',     start: 2025.75, end: now,    cls: 6 }
+    { key: 'zensar',     name: 'Zensar',        start: 2016 + 9 / 12,  end: 2019 + 3 / 12,  cls: 1 },  // Oct 2016 – Mar 2019
+    { key: 'msc',        name: 'MSc, Cork',     start: 2019 + 8 / 12,  end: 2020 + 8 / 12,  cls: 2, study: true },  // Sep 2019 – Aug 2020
+    { key: 'zaptech',    name: 'Zap Tech',      start: 2020 + 7 / 12,  end: 2020 + 11 / 12, cls: 1 },  // Aug 2020 – Nov 2020
+    { key: 'zs',         name: 'ZS Associates', start: 2020 + 10 / 12, end: 2021 + 5 / 12,  cls: 3 },  // Nov 2020 – May 2021
+    { key: 'dataaxle',   name: 'Data Axle',     start: 2021 + 5 / 12,  end: 2024 + 6 / 12,  cls: 4 },  // Jun 2021 – Jun 2024
+    { key: 'wellsfargo', name: 'Wells Fargo',   start: 2024 + 6 / 12,  end: 2025 + 6 / 12,  cls: 5 },  // Jul 2024 – Jun 2025
+    { key: 'alliander',  name: 'Alliander',     start: 2025 + 9 / 12,  end: now,            cls: 6 }   // Oct 2025 – present
   ];
   const yrs = c => Math.max(0, c.end - c.start);
 
@@ -66,7 +69,7 @@
 
     // Keep the current role's figure up to date in the legend
     const live = legend && legend.querySelector('[data-years="alliander"]');
-    if (live) live.textContent = yearsText(career[5]) + ' yrs';
+    if (live) live.textContent = yearsText(career.find(c => c.key === 'alliander')) + ' yrs';
 
     function focus(key) {
       const c = career.find(x => x.key === key);
@@ -82,8 +85,8 @@
       donut.classList.remove('has-focus');
       Object.values(segs).forEach(s => s.classList.remove('is-focus'));
       if (legend) legend.querySelectorAll('li').forEach(li => li.classList.remove('is-focus'));
-      valueEl.textContent = '10+';
-      labelEl.textContent = 'Years in data';
+      valueEl.textContent = '8+';
+      labelEl.textContent = 'Years working';
     }
 
     Object.values(segs).forEach(s => {
@@ -127,14 +130,6 @@
   }
   link('.gantt__row', '.timeline__item', 'data-role');
   link('.lollipop__point', '.achievement-item', 'data-ach');
-
-  /* ---------- Pipeline: tell the packet how far to travel ---------- */
-  const pipe = document.querySelector('.pipeline__pipe');
-  if (pipe) {
-    const setW = () => pipe.style.setProperty('--pipe-w', pipe.offsetWidth + 'px');
-    setW();
-    window.addEventListener('resize', setW, { passive: true });
-  }
 
   /* ---------- Footer: "Last refreshed" like a dashboard ---------- */
   const refreshed = document.getElementById('last-refreshed');
