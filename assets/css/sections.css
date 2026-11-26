@@ -98,19 +98,31 @@
 .hero__grid {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-items: center;
-  gap: var(--space-10) var(--space-12);
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  grid-template-areas:
+    "eyebrow eyebrow"
+    "main    visual"
+    "text    key";
+  align-items: start;
+  gap: var(--space-8) var(--space-12);
   padding-block: var(--space-12) var(--space-20);
 }
 
-.hero__head {
-  grid-column: 1 / -1;
+.hero__eyebrow { grid-area: eyebrow; }
+
+/* The name scales to the width of its column, so "DESHPANDE" spans exactly the console's width */
+.hero__main {
+  grid-area: main;
+  container-type: inline-size;
 }
 
-.hero__text {
-  position: relative;
-  z-index: 2;
+.hero__text { grid-area: text; }
+
+.hero__key {
+  grid-area: key;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 /* Crimson eyebrow — prominent label */
@@ -123,7 +135,7 @@
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--color-accent);
-  margin-bottom: var(--space-6);
+  margin-bottom: 0;
 }
 .hero__eyebrow::before {
   content: '';
@@ -136,13 +148,14 @@
 
 .hero__name {
   font-family: var(--font-head);
-  font-size: clamp(3.25rem, 0.5rem + 12.6vw, 12.25rem);
+  font-size: clamp(3rem, 7vw, 7rem);
+  font-size: min(17.55cqi, 8rem);
   font-weight: var(--fw-extrabold);
   line-height: 0.88;
   letter-spacing: -0.045em;
   text-transform: uppercase;
   color: var(--color-text);
-  margin-bottom: var(--space-4);
+  margin-bottom: var(--space-6);
 }
 
 .hero__name span { display: block; }
@@ -150,9 +163,9 @@
 .hero__bio {
   font-size: var(--fs-lg);
   color: var(--color-text-muted);
-  max-width: 540px;
+  max-width: 560px;
   line-height: var(--lh-relaxed);
-  margin-block: var(--space-6);
+  margin-bottom: var(--space-8);
 }
 
 .hero__actions {
@@ -210,7 +223,7 @@
 
 /* ——— SQL console (replaces the typewriter) ——— */
 .console {
-  max-width: 460px;
+  width: 100%;
   background: var(--color-bg-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
@@ -282,16 +295,19 @@
 
 /* ——— Career donut (the crimson circle from the references, as data) ——— */
 .hero__visual {
+  grid-area: visual;
+  align-self: stretch;
   position: relative;
   z-index: 1;
   display: flex;
-  flex-direction: column;
-  align-items: center;
+  justify-content: center;
+  min-height: 0;
 }
 
 .donut {
   position: relative;
-  width: min(100%, 460px);
+  height: 100%;
+  max-width: 100%;
   aspect-ratio: 1;
   margin: 0;
 }
@@ -355,7 +371,7 @@
 }
 
 .donut__hint {
-  margin-top: var(--space-6);
+  margin-top: 0;
   font-size: var(--fs-2xs);
   color: var(--color-text-muted);
   text-align: center;
@@ -1331,8 +1347,8 @@
   overflow: hidden;
   isolation: isolate;
   background: var(--color-accent);
-  border-radius: 140px var(--radius-xl) var(--radius-xl) var(--radius-xl);
-  padding: var(--space-12) var(--space-8) var(--space-8) var(--space-12);
+  border-radius: 96px var(--radius-xl) var(--radius-xl) var(--radius-xl);
+  padding: var(--space-16) var(--space-10) var(--space-8) var(--space-12);
   color: var(--color-on-accent);
 }
 
@@ -1349,7 +1365,8 @@
 }
 
 .contact__kicker {
-  margin-bottom: var(--space-2);
+  padding-left: var(--space-2);
+  margin-bottom: var(--space-4);
   font-size: var(--fs-2xs);
   font-weight: var(--fw-semibold);
   letter-spacing: 0.16em;
@@ -1431,7 +1448,7 @@ a.contact__row:focus-visible { outline-color: var(--color-on-accent); }
   color: var(--color-text-faint);
 }
 
-.footer__inner p { color: inherit; }
+.footer__inner p { color: inherit; margin: 0; }
 
 .footer__refresh { display: inline-flex; align-items: center; gap: var(--space-2); }
 .footer__refresh::before {

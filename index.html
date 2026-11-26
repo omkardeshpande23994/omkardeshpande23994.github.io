@@ -151,12 +151,10 @@
     <section id="hero" class="section section--hero">
       <div class="container hero__grid">
 
-        <div class="hero__head">
-          <p class="hero__eyebrow hero-in" style="--i:0">Based in Amsterdam Area, Netherlands &nbsp;&middot;&nbsp; Open to opportunities</p>
-          <h1 class="hero__name hero-in" style="--i:1"><span>Omkar</span><span>Deshpande</span></h1>
-        </div>
+        <p class="hero__eyebrow hero-in" style="--i:0">Based in Amsterdam Area, Netherlands &nbsp;&middot;&nbsp; Open to opportunities</p>
 
-        <div class="hero__text">
+        <div class="hero__main">
+          <h1 class="hero__name hero-in" style="--i:1"><span>Omkar</span><span>Deshpande</span></h1>
 
           <!-- The old typewriter, now a SQL console that "returns" the roles -->
           <div class="console hero-in" style="--i:2" role="group" aria-label="Roles, shown as a SQL query result">
@@ -176,21 +174,10 @@
             <p class="console__foot" id="sql-foot">5 rows returned</p>
           </div>
 
-          <p class="hero__bio hero-in" style="--i:3">
-            Senior Analytics Consultant with 10+ years turning complex data into
-            confident leadership decisions - across finance, pharma, energy, and enterprise operations.
-          </p>
-
-          <div class="hero__actions hero-in" style="--i:4">
-            <a href="#experience" class="link-arrow">
-              <span class="link-arrow__text">View my work</span>
-              <span class="link-arrow__circle"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-            </a>
-            <a href="#contact" class="btn btn--ghost">Get in touch</a>
-          </div>
         </div>
 
-        <!-- The crimson circle from the references, as data: ten years split by employer -->
+        <!-- The crimson circle from the references, as data: ten years split by employer.
+             Its height matches the name + console column beside it. -->
         <div class="hero__visual hero-in" style="--i:2">
           <figure class="donut" id="donut">
             <svg viewBox="0 0 400 400" role="img" aria-labelledby="donut-caption">
@@ -207,6 +194,23 @@
             </figcaption>
           </figure>
 
+        </div>
+
+        <div class="hero__text">
+          <p class="hero__bio hero-in" style="--i:3">
+            Senior Analytics Consultant with 10+ years turning complex data into
+            confident leadership decisions - across finance, pharma, energy, and enterprise operations.
+          </p>
+
+          <div class="hero__actions hero-in" style="--i:4">
+            <a href="#experience" class="link-arrow">
+              <span class="link-arrow__text">View my work</span>
+              <span class="link-arrow__circle"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero__key hero-in" style="--i:3">
           <p class="donut__hint" aria-hidden="true">Years by employer, clockwise from 2016. Hover to explore.</p>
           <ul class="donut__legend" id="donut-legend" aria-label="Years by employer">
             <li data-seg="zensar"><i class="swatch-dot swatch-dot--1"></i>Zensar<b>3.0 yrs</b></li>
@@ -1024,7 +1028,6 @@
         <div class="container footer__inner">
           <p class="footer__copy">&copy; 2026 Omkar Deshpande &nbsp;&middot;&nbsp; Built with care, deployed on GitHub Pages</p>
           <p class="footer__refresh">Last refreshed: <span id="last-refreshed">Nov 2026</span></p>
-          <a href="#hero" class="footer__top">Back to top <span class="icon-circle"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></span></a>
         </div>
       </footer>
     </section>

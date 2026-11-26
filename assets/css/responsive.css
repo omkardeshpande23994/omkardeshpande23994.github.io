@@ -22,13 +22,16 @@
 
   .hero__grid {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "eyebrow"
+      "main"
+      "text"
+      "visual"
+      "key";
     padding-block: var(--space-16) var(--space-20);
   }
-  .hero__name { margin-right: 0; }
-  .hero__visual { justify-content: flex-start; }
-  .donut { width: min(100%, 420px); }
-  .donut__legend { position: static; text-align: left; margin-top: var(--space-6); }
-  .hero__visual { flex-direction: column; }
+  .hero__visual { align-self: auto; }
+  .donut { height: auto; width: min(100%, 420px); }
 
   .about__inner { grid-template-columns: minmax(0, 1fr); gap: var(--space-12); }
 
@@ -109,7 +112,6 @@
   .panel { padding: var(--space-5) var(--space-4); }
 
   .hero__grid { padding-block: var(--space-12) var(--space-16); }
-  .hero__name { font-size: clamp(2.75rem, 15.4vw, 4.75rem); }
   .console { font-size: 12px; }
 
   .kpis { gap: var(--space-3); }
