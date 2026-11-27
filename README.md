@@ -25,7 +25,7 @@ index.html            the page, including the SEO meta tags and JSON-LD structur
 404.html              not-found page
 assets/css/           tokens.css (colours, type, spacing), base, nav, sections, animations, responsive
 assets/js/            charts.js (donut, Gantt, linked highlights), typewriter.js (SQL console),
-                      reveal.js (scroll reveals), nav.js, cursor.js (chart crosshair), cv.js
+                      reveal.js (scroll reveals), nav.js, cursor.js (chart crosshair)
 images/               favicon, app icons, og-image.png (link preview), blog covers
 assets/brand/         the OD logo: SVG masters, HD PNGs, lockups and usage notes (see its README)
 sitemap.xml, robots.txt, site.webmanifest
@@ -35,5 +35,5 @@ sitemap.xml, robots.txt, site.webmanifest
 
 - **Fonts**: Plus Jakarta Sans for headings and Inter for body text. Accent colour: crimson `#c0392b` on near-black `#0d0d0d`.
 - **Motion**: all motion respects `prefers-reduced-motion`, and the content stays visible without JavaScript.
-- **CV**: to show the "Download CV" buttons, add `assets/Omkar-Deshpande-CV.pdf`. `cv.js` reveals the buttons once the file exists.
+- **CV**: `assets/Omkar-Deshpande-CV.pdf`, linked from the hero and the Contact panel. Replace that file to update it.
 - **Link preview**: `images/og-image.png` (1200×630) is the image LinkedIn and other apps show when the link is shared.
