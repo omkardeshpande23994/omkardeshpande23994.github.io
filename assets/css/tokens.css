@@ -26,6 +26,7 @@
   --color-accent-28:    rgba(192, 57, 43, 0.28);
   --color-accent-40:    rgba(192, 57, 43, 0.4);
   --color-accent-50:    rgba(192, 57, 43, 0.5);
+  --color-accent-glow-strong: rgba(192, 57, 43, 0.9);
 
   /* White overlays for hovers and hairlines */
   --white-04: rgba(255, 255, 255, 0.04);

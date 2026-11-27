@@ -26,35 +26,58 @@
   border-bottom: 1px solid var(--color-border);
 }
 
-/* ——— Initials logo ——— */
+/* ——— Logo: OD mark + name. On hover the name glows and the crimson slice pops out a little further ——— */
 .nav__logo {
   display: flex;
   align-items: center;
+  gap: var(--space-3);
   flex-shrink: 0;
   text-decoration: none;
+  border-radius: var(--radius-sm);
 }
 
-.nav__initials {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
+.nav__mark {
+  display: block;
+  height: 22px;
+  width: auto;
+  aspect-ratio: 240 / 140;
+  overflow: visible;
+  transition: filter var(--transition-base);
+}
+.nav__mark-ink { fill: var(--color-text); transition: fill var(--transition-base); }
+.nav__mark-slice {
+  fill: var(--color-accent);
+  transition: transform var(--transition-slow), fill var(--transition-base);
+}
+
+.nav__name {
   font-family: var(--font-head);
-  font-size: 13px;
-  font-weight: var(--fw-bold);
-  letter-spacing: 0.06em;
-  color: var(--color-text-muted);
-  transition: border-color var(--transition-fast), color var(--transition-fast);
+  font-size: 0.9375rem;
+  font-weight: var(--fw-extrabold);
+  letter-spacing: 0.02em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--color-text);
+  transition: color var(--transition-base), text-shadow var(--transition-base);
   user-select: none;
 }
 
-/* Crimson on hover — prominent nav logo touch */
-.nav__logo:hover .nav__initials {
-  border-color: var(--color-accent);
-  color: var(--color-accent);
+.nav__logo:hover .nav__name,
+.nav__logo:focus-visible .nav__name {
+  color: var(--color-on-accent);
+  text-shadow: 0 0 10px var(--color-accent-glow-strong), 0 0 24px var(--color-accent-50);
+}
+.nav__logo:hover .nav__mark,
+.nav__logo:focus-visible .nav__mark { filter: drop-shadow(0 0 6px var(--color-accent-glow-strong)); }
+.nav__logo:hover .nav__mark-ink,
+.nav__logo:focus-visible .nav__mark-ink { fill: var(--color-on-accent); }
+.nav__logo:hover .nav__mark-slice,
+.nav__logo:focus-visible .nav__mark-slice { transform: translate(-7px, -5px); fill: var(--color-accent-hover); }
+
+@media (prefers-reduced-motion: reduce) {
+  .nav__mark-slice { transition: none; }
+  .nav__logo:hover .nav__mark-slice { transform: none; }
 }
 
 /* ——— Links ——— */

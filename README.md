@@ -27,6 +27,7 @@ assets/css/           tokens.css (colours, type, spacing), base, nav, sections, 
 assets/js/            charts.js (donut, Gantt, linked highlights), typewriter.js (SQL console),
                       reveal.js (scroll reveals), nav.js, cursor.js (chart crosshair), cv.js
 images/               favicon, app icons, og-image.png (link preview), blog covers
+assets/brand/         the OD logo: SVG masters, HD PNGs, lockups and usage notes (see its README)
 sitemap.xml, robots.txt, site.webmanifest
 ```
 
