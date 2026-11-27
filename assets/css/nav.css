@@ -32,7 +32,6 @@
   align-items: center;
   flex-shrink: 0;
   text-decoration: none;
-  cursor: none;
 }
 
 .nav__initials {
@@ -73,7 +72,6 @@
   position: relative;
   padding-block: 4px;
   transition: color var(--transition-fast);
-  cursor: none;
 }
 
 /* Underline slide-in — grey on hover, crimson when active */
@@ -137,7 +135,6 @@
   gap: 5px;
   width: 28px;
   height: 28px;
-  cursor: none;
 }
 
 .nav__hamburger span {

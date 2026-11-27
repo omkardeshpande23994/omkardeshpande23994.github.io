@@ -74,7 +74,7 @@
   .rail__line { width: var(--space-10); height: 1px; order: 3; }
   .rail__dot { order: 4; }
 
-  .section { padding-block: var(--space-24); }
+  .section { padding-block: var(--space-20); }
   .section-title { margin-bottom: var(--space-8); }
   .section-intro { margin-top: calc(-1 * var(--space-4)); }
 
@@ -95,6 +95,7 @@
   .service:nth-child(-n + 2) { border-top: 0; }
 
   .edu { grid-template-columns: minmax(0, 1fr); }
+  .viz { grid-template-columns: minmax(0, 1fr); }
 
   .timeline { padding-left: var(--space-6); }
   .timeline__content { padding: var(--space-5) var(--space-6); }
@@ -105,7 +106,7 @@
 
 /* ——— Small mobile (≤ 560px) ——— */
 @media (max-width: 560px) {
-  .section { padding-block: var(--space-20); }
+  .section { padding-block: var(--space-16); }
   .container { padding-inline: var(--space-4); }
   .nav { padding-inline: var(--space-4); }
 

@@ -12,7 +12,8 @@
   --color-border-hover: rgba(255, 255, 255, 0.1);
   --color-text:         #ebebeb;
   --color-text-muted:   #888888;
-  --color-text-faint:   #484848;
+  --color-text-faint:   #484848;   /* decoration only: dots, stems, rules */
+  --color-text-subtle:  #808080;   /* small meta text; 4.9:1 on the page background */
 
   /* Crimson — used sparingly on key/prominent elements only */
   --color-accent:       #c0392b;

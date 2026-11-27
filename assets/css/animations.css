@@ -32,8 +32,11 @@
   animation-delay: calc(var(--i, 0) * 90ms);
 }
 
+/* Starts at 0.01, not 0: it looks the same, and browsers then count the hero text
+   as painted from the first frame (an element that starts at opacity 0 can be left out
+   of the Largest Contentful Paint metric, which search ranking uses). */
 @keyframes hero-rise {
-  from { opacity: 0; transform: translateY(24px); }
+  from { opacity: 0.01; transform: translateY(24px); }
 }
 
 /* ——— Charts draw in when their block enters the viewport ——— */
@@ -134,9 +137,9 @@
 /* ——— Grain texture overlay ——— */
 .grain {
   position: fixed;
-  inset: -200%;
-  width: 400%;
-  height: 400%;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
   pointer-events: none;
   z-index: var(--z-cursor);
   opacity: 0.028;

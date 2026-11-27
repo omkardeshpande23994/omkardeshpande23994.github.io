@@ -17,14 +17,9 @@ body {
   line-height: var(--lh-relaxed);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  cursor: none;
   overflow-x: clip;
 }
 
-/* Restore default cursor on touch devices */
-@media (pointer: coarse) {
-  body { cursor: auto; }
-}
 
 /* ——— Container ——— */
 .container {
@@ -36,7 +31,7 @@ body {
 
 /* ——— Section base ——— */
 .section {
-  padding-block: var(--space-32);
+  padding-block: var(--space-24);
   position: relative;
 }
 
@@ -110,7 +105,6 @@ p + p {
   font-weight: var(--fw-medium);
   letter-spacing: 0.01em;
   transition: transform var(--transition-base), box-shadow var(--transition-base), background-color var(--transition-base);
-  cursor: none;
 }
 
 /* Primary button — crimson fill, prominent CTA */
@@ -147,6 +141,7 @@ p + p {
   margin: -7px 0 0 -7px;
   pointer-events: none;
   z-index: var(--z-cursor);
+  opacity: 0;
   transition: opacity var(--transition-fast);
 }
 
@@ -171,6 +166,7 @@ p + p {
   pointer-events: none;
   z-index: var(--z-cursor);
   margin: -14px 0 0 -14px;
+  opacity: 0;
   transition: width 160ms var(--ease), height 160ms var(--ease), margin 160ms var(--ease),
               border-color 160ms var(--ease), background-color 160ms var(--ease),
               opacity var(--transition-fast);
@@ -199,6 +195,7 @@ p + p {
   white-space: nowrap;
   pointer-events: none;
   z-index: var(--z-cursor);
+  opacity: 0;
   transition: opacity var(--transition-fast);
 }
 
@@ -222,7 +219,6 @@ p + p {
   transition: opacity var(--transition-base), transform var(--transition-base),
               border-color var(--transition-fast), color var(--transition-fast);
   z-index: var(--z-above);
-  cursor: none;
 }
 
 #scroll-top.is-visible {
@@ -350,3 +346,7 @@ html { overflow-x: clip; }
 
 /* Elements hidden with the hidden attribute stay hidden even when a class sets display (CV link) */
 [hidden] { display: none !important; }
+
+.has-crosshair.in-chart #cursor,
+.has-crosshair.in-chart #cursor-follower,
+.has-crosshair.in-chart #cursor-readout { opacity: 1; }

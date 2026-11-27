@@ -1,97 +1,38 @@
-# Omkar Deshpande's Web Resume
+# omkardeshpande23994.github.io
 
-Welcome to the repository for my **Web Resume**—a showcase of my skills, experience, and achievements as a data analytics professional. This web-based resume provides a comprehensive overview of my journey, featuring interactive sections such as my work history, achievements, skills, and projects.
+Portfolio of **Omkar Deshpande**, Senior BI & Analytics Specialist in the Amsterdam Area, Netherlands.
 
----
+Live site: <https://omkardeshpande23994.github.io/>
 
-## 🔗 **Live Demo**
+## What's on the page
 
-[Check out the live version of my web resume here.](https://omkardeshpande23994.github.io/index.html)  
+A single page laid out like an analytics report: each section has a small chart built from the facts in the text.
 
----
+- **Hero**: name, title, a SQL console that lists the roles, and a donut of years by employer
+- **About**: KPI tiles drawn as unit charts
+- **Experience**: a Gantt chart of the career, linked to the role cards below it
+- **Impact**: before and after bars for each measured result
+- **Skills**: a heatmap of tools by employer, plus skill groups
+- **Dashboards**: public Tableau dashboards
+- **Education, Achievements** (lollipop timeline), **Writing**, **Contact**
 
-## 📝 **Features**
+## Stack
 
-- **Intro Section**: A welcoming introduction highlighting my background and passion for data analytics.
-- **Work Experience**: Detailed accounts of my roles at Wells Fargo, American Express, and more, showcasing impactful contributions.
-- **Skills Section**: A categorized breakdown of my technical expertise in tools like Tableau, SQL, AWS, and Python.
-- **Achievements**: A timeline of key recognitions and accomplishments throughout my career.
-- **Projects**: Interactive cards for featured projects, including links to live demos and repositories.
-- **Responsive Design**: Optimized for all devices, ensuring a seamless experience across desktops, tablets, and mobile screens.
-
----
-
-## 💡 **Technologies Used**
-
-- **HTML5**: Structure of the web resume.
-- **CSS3**: Styling and layout, including responsive design for different screen sizes.
-- **Font Awesome**: For icons (e.g., LinkedIn, GitHub, Email).
-- **JavaScript**: Interactivity and functionality (where applicable).
-- **GitHub Pages**: Hosting and deployment of the project.
-
----
-
-## 📁 **File Structure**
+Plain HTML, CSS and JavaScript, with no framework, build step or jQuery. It's hosted on GitHub Pages from `main`.
 
 ```
-/
-├── assets/
-│   ├── css/
-│   │   ├── main.css           # Main stylesheet for layout and design
-│   │   ├── fontawesome-all.min.css # Font Awesome icons
-│   ├── js/
-│   │   ├── main.js            # Script for interactive elements (if any)
-│   └── images/                # Images used for the project
-├── index.html                 # Main HTML file
-└── README.md                  # Project documentation
+index.html            the page, including the SEO meta tags and JSON-LD structured data
+404.html              not-found page
+assets/css/           tokens.css (colours, type, spacing), base, nav, sections, animations, responsive
+assets/js/            charts.js (donut, Gantt, linked highlights), typewriter.js (SQL console),
+                      reveal.js (scroll reveals), nav.js, cursor.js (chart crosshair), cv.js
+images/               favicon, app icons, og-image.png (link preview), blog covers
+sitemap.xml, robots.txt, site.webmanifest
 ```
 
----
+## Notes
 
-## 🎯 **How to Deploy on GitHub Pages**
-
-1. Push the project to your GitHub repository.
-
-2. Go to the **Settings** tab of the repository.
-
-3. Under the **Pages** section, select the branch (usually `main`) and root folder (`/`) for deployment.
-
-4. Save the settings, and your site will be live at:
-   
-   ```
-   https://<username>.github.io/<repository-name>/
-   ```
-
----
-
-## 📷 **Screenshots**
-
-### Homepage
-
-![](images/Screen1.png)
-
-### Work Experience
-
-![](images/Screen2.png)
-
-## ✨ **Future Enhancements**
-
-- Add animations for section transitions.
-- Include a downloadable PDF version of the resume.
-- Integrate a contact form with backend support.
-
----
-
-## 📩 **Connect with Me**
-
-- **Email**: [omkar.deshpande23994@gmail.com](mailto:omkar.deshpande23994@gmail.com)
-- **LinkedIn**: [Omkar Deshpande](https://linkedin.com/in/omkardeshpande-23994)
-- **GitHub**: [@omkardeshpande23994](https://github.com/omkardeshpande23994)
-
----
-
-## 🛡️ **License**
-
-This project is licensed under the [MIT License](LICENSE).
-
----
+- **Fonts**: Plus Jakarta Sans for headings and Inter for body text. Accent colour: crimson `#c0392b` on near-black `#0d0d0d`.
+- **Motion**: all motion respects `prefers-reduced-motion`, and the content stays visible without JavaScript.
+- **CV**: to show the "Download CV" buttons, add `assets/Omkar-Deshpande-CV.pdf`. `cv.js` reveals the buttons once the file exists.
+- **Link preview**: `images/og-image.png` (1200×630) is the image LinkedIn and other apps show when the link is shared.

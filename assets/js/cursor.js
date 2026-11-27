@@ -1,6 +1,7 @@
 /* ============================================================
-   CURSOR — a chart crosshair with a live x/y readout,
-   for pointer (non-touch) devices only.
+   CURSOR — a chart crosshair with a live x/y readout.
+   It appears only over the charts; everywhere else the normal
+   pointer is kept. Pointer (non-touch) devices only.
    ============================================================ */
 
 (function () {
@@ -13,24 +14,41 @@
   const readout = document.getElementById('cursor-readout');
   if (!cross || !ring) return;
 
+  const root = document.documentElement;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const zones = '.donut, .gantt__body, .heatmap-wrap, .lollipop, .impact__bars, .viz__spark';
+  const interactive = 'a, button, .donut__seg, .heatmap td, .gantt__row, .lollipop__point';
 
+  root.classList.add('has-crosshair');
   cross.style.display = 'block';
   ring.style.display = 'block';
   if (readout) readout.style.display = 'block';
 
-  let mouseX = window.innerWidth / 2;
-  let mouseY = window.innerHeight / 2;
-  let ringX = mouseX;
-  let ringY = mouseY;
-  let isHovering = false;
+  let mouseX = 0;
+  let mouseY = 0;
+  let ringX = 0;
+  let ringY = 0;
+  let zone = null;
   let frame = 0;
 
   document.addEventListener('mousemove', (e) => {
     mouseX = e.clientX;
     mouseY = e.clientY;
+
+    const z = e.target.closest ? e.target.closest(zones) : null;
+    if (z !== zone) {
+      if (!zone && z) { ringX = mouseX; ringY = mouseY; }   // start the ring under the pointer
+      zone = z;
+      root.classList.toggle('in-chart', !!z);
+    }
+    if (!zone) return;
+
+    ring.classList.toggle('cursor-follower--hover', !!e.target.closest(interactive));
     cross.style.transform = `translate(${mouseX}px, ${mouseY}px)`;
     if (readout) {
+      // Position inside the chart, in pixels from its top-left corner, like a chart's x/y readout
+      const r = zone.getBoundingClientRect();
+      readout.textContent = 'x ' + Math.round(mouseX - r.left) + '  y ' + Math.round(r.bottom - mouseY);
       readout.style.transform = `translate(${mouseX + 16}px, ${mouseY + 14}px)`;
     }
     if (!frame) frame = requestAnimationFrame(animateRing);
@@ -38,14 +56,10 @@
 
   // Ring eases toward the pointer; stops when it has caught up
   function animateRing() {
-    const lerp = reduce ? 1 : (isHovering ? 0.38 : 0.28);
+    const lerp = reduce ? 1 : 0.3;
     ringX += (mouseX - ringX) * lerp;
     ringY += (mouseY - ringY) * lerp;
     ring.style.transform = `translate(${ringX}px, ${ringY}px)`;
-    if (readout) {
-      // Page coordinates, like a chart's x/y readout
-      readout.textContent = 'x ' + Math.round(mouseX + window.scrollX) + '  y ' + Math.round(mouseY + window.scrollY);
-    }
     if (Math.abs(mouseX - ringX) > 0.3 || Math.abs(mouseY - ringY) > 0.3) {
       frame = requestAnimationFrame(animateRing);
     } else {
@@ -53,31 +67,8 @@
     }
   }
 
-  const interactive = 'a, button, .btn, [role="button"], .kpi, .impact__card, .donut__seg, .donut__legend li, .heatmap td, .step, .gantt__row, .lollipop__point';
-
-  document.addEventListener('mouseover', (e) => {
-    if (e.target.closest(interactive)) {
-      isHovering = true;
-      ring.classList.add('cursor-follower--hover');
-    }
-  });
-
-  document.addEventListener('mouseout', (e) => {
-    if (e.target.closest(interactive)) {
-      isHovering = false;
-      ring.classList.remove('cursor-follower--hover');
-    }
-  });
-
   document.addEventListener('mouseleave', () => {
-    cross.style.opacity = '0';
-    ring.style.opacity = '0';
-    if (readout) readout.style.opacity = '0';
-  });
-
-  document.addEventListener('mouseenter', () => {
-    cross.style.opacity = '1';
-    ring.style.opacity = '1';
-    if (readout) readout.style.opacity = '1';
+    zone = null;
+    root.classList.remove('in-chart');
   });
 })();
